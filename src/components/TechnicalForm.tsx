@@ -1,0 +1,329 @@
+import React, { useState, useRef } from 'react';
+import { motion, useInView } from 'framer-motion';
+type FormField = {
+  name: string;
+  label: string;
+  type: 'text' | 'email' | 'textarea';
+  placeholder: string;
+  code: string;
+};
+const fields: FormField[] = [
+{
+  name: 'name',
+  label: "Ім'я",
+  type: 'text',
+  placeholder: 'Введіть ваше імʼя',
+  code: 'FLD.001'
+},
+{
+  name: 'email',
+  label: 'Email',
+  type: 'email',
+  placeholder: 'email@example.com',
+  code: 'FLD.002'
+},
+{
+  name: 'company',
+  label: 'Компанія',
+  type: 'text',
+  placeholder: 'Назва компанії',
+  code: 'FLD.003'
+},
+{
+  name: 'message',
+  label: 'Повідомлення',
+  type: 'textarea',
+  placeholder: 'Опишіть ваш проект...',
+  code: 'FLD.004'
+}];
+
+export function TechnicalForm() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, {
+    once: true,
+    margin: '-50px'
+  });
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    company: '',
+    message: ''
+  });
+  const [focusedField, setFocusedField] = useState<string | null>(null);
+  const fieldVariants = {
+    hidden: {
+      opacity: 0,
+      x: -20
+    },
+    visible: (i: number) => ({
+      opacity: 1,
+      x: 0,
+      transition: {
+        duration: 0.5,
+        delay: i * 0.15,
+        ease: 'easeOut'
+      }
+    })
+  };
+  const borderVariants = {
+    hidden: {
+      pathLength: 0,
+      opacity: 0
+    },
+    visible: (i: number) => ({
+      pathLength: 1,
+      opacity: 1,
+      transition: {
+        pathLength: {
+          duration: 0.8,
+          delay: i * 0.15 + 0.2,
+          ease: 'easeInOut'
+        },
+        opacity: {
+          duration: 0.2,
+          delay: i * 0.15 + 0.2
+        }
+      }
+    })
+  };
+  const buttonVariants = {
+    hidden: {
+      opacity: 0,
+      scale: 0.9
+    },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      transition: {
+        duration: 0.5,
+        delay: fields.length * 0.15 + 0.3
+      }
+    }
+  };
+  const handleChange = (
+  e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+  {
+    setFormData((prev) => ({
+      ...prev,
+      [e.target.name]: e.target.value
+    }));
+  };
+  return (
+    <div ref={ref} className="max-w-2xl mx-auto">
+      {/* Form header */}
+      <motion.div
+        className="mb-8 pb-4 border-b border-blue-500/30"
+        initial={{
+          opacity: 0,
+          y: -10
+        }}
+        animate={
+        isInView ?
+        {
+          opacity: 1,
+          y: 0
+        } :
+        {}
+        }
+        transition={{
+          duration: 0.5
+        }}>
+
+        <div className="flex items-center justify-between">
+          <div className="font-mono text-xs text-blue-400/60 tracking-wider">
+            FORM.SPEC.001
+          </div>
+          <div className="font-mono text-xs text-blue-400/60">REV.2024</div>
+        </div>
+        <div className="mt-2 font-mono text-sm text-gray-400">
+          ТЕХНІЧНА СПЕЦИФІКАЦІЯ ЗАПИТУ
+        </div>
+      </motion.div>
+
+      <form className="space-y-6">
+        {fields.map((field, i) =>
+        <motion.div
+          key={field.name}
+          className="relative"
+          variants={fieldVariants}
+          custom={i}
+          initial="hidden"
+          animate={isInView ? 'visible' : 'hidden'}>
+
+            {/* Field container with animated border */}
+            <div className="relative">
+              <svg
+              className="absolute inset-0 w-full h-full pointer-events-none"
+              preserveAspectRatio="none">
+
+                <motion.rect
+                x="0"
+                y="0"
+                width="100%"
+                height="100%"
+                rx="4"
+                fill="none"
+                stroke={
+                focusedField === field.name ?
+                'rgba(59, 130, 246, 0.8)' :
+                'rgba(37, 99, 235, 0.4)'
+                }
+                strokeWidth={focusedField === field.name ? '2' : '1'}
+                variants={borderVariants}
+                custom={i}
+                initial="hidden"
+                animate={isInView ? 'visible' : 'hidden'} />
+
+              </svg>
+
+              <div className="relative bg-[#0A1628]/60 backdrop-blur-sm rounded p-4">
+                {/* Label row */}
+                <div className="flex items-center justify-between mb-2">
+                  <label
+                  htmlFor={field.name}
+                  className="font-mono text-xs text-blue-400 tracking-wider uppercase">
+
+                    {field.label}
+                  </label>
+                  <span className="font-mono text-[10px] text-blue-400/50">
+                    {field.code}
+                  </span>
+                </div>
+
+                {/* Input */}
+                {field.type === 'textarea' ?
+              <textarea
+                id={field.name}
+                name={field.name}
+                value={formData[field.name as keyof typeof formData]}
+                onChange={handleChange}
+                onFocus={() => setFocusedField(field.name)}
+                onBlur={() => setFocusedField(null)}
+                placeholder={field.placeholder}
+                rows={4}
+                className="w-full bg-transparent text-white placeholder-gray-500 focus:outline-none resize-none font-light" /> :
+
+
+              <input
+                id={field.name}
+                name={field.name}
+                type={field.type}
+                value={formData[field.name as keyof typeof formData]}
+                onChange={handleChange}
+                onFocus={() => setFocusedField(field.name)}
+                onBlur={() => setFocusedField(null)}
+                placeholder={field.placeholder}
+                className="w-full bg-transparent text-white placeholder-gray-500 focus:outline-none font-light" />
+
+              }
+
+                {/* Measurement line */}
+                <motion.div
+                className="absolute bottom-1 right-4 flex items-center gap-1"
+                initial={{
+                  opacity: 0
+                }}
+                animate={
+                isInView ?
+                {
+                  opacity: 1
+                } :
+                {}
+                }
+                transition={{
+                  delay: i * 0.15 + 0.5
+                }}>
+
+                  <div className="w-8 h-px bg-blue-400/20" />
+                  <span className="font-mono text-[8px] text-blue-400/40">
+                    {field.type === 'textarea' ? '∞' : '256'}
+                  </span>
+                </motion.div>
+              </div>
+            </div>
+          </motion.div>
+        )}
+
+        {/* Submit button */}
+        <motion.div
+          className="pt-4"
+          variants={buttonVariants}
+          initial="hidden"
+          animate={isInView ? 'visible' : 'hidden'}>
+
+          <button type="submit" className="relative w-full group">
+            {/* Button border animation */}
+            <svg
+              className="absolute inset-0 w-full h-full pointer-events-none"
+              preserveAspectRatio="none">
+
+              <rect
+                x="0"
+                y="0"
+                width="100%"
+                height="100%"
+                rx="4"
+                fill="none"
+                stroke="rgba(37, 99, 235, 0.6)"
+                strokeWidth="2"
+                className="transition-all duration-300 group-hover:stroke-blue-400" />
+
+            </svg>
+
+            <div className="relative bg-blue-600/20 hover:bg-blue-600/30 transition-colors duration-300 rounded py-4 px-8">
+              <div className="flex items-center justify-center gap-4">
+                <span className="font-mono text-xs text-blue-400/60">
+                  CMD.SUBMIT
+                </span>
+                <span className="text-white font-medium tracking-wide">
+                  Надіслати Запит
+                </span>
+                <motion.div
+                  className="w-6 h-px bg-blue-400"
+                  animate={{
+                    scaleX: [1, 1.5, 1]
+                  }}
+                  transition={{
+                    duration: 1.5,
+                    repeat: Infinity
+                  }} />
+
+              </div>
+            </div>
+
+            {/* Corner accents */}
+            <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-blue-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+            <div className="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-blue-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+            <div className="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-blue-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+            <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-blue-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+          </button>
+        </motion.div>
+
+        {/* Form footer */}
+        <motion.div
+          className="pt-4 border-t border-blue-500/20 flex items-center justify-between"
+          initial={{
+            opacity: 0
+          }}
+          animate={
+          isInView ?
+          {
+            opacity: 1
+          } :
+          {}
+          }
+          transition={{
+            delay: fields.length * 0.15 + 0.5
+          }}>
+
+          <div className="font-mono text-[10px] text-blue-400/40">
+            ENCRYPTED.SSL.256
+          </div>
+          <div className="font-mono text-[10px] text-blue-400/40">
+            RESPONSE.TIME: 24H
+          </div>
+        </motion.div>
+      </form>
+    </div>);
+
+}
