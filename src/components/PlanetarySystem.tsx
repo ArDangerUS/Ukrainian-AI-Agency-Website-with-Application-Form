@@ -7,6 +7,9 @@ type PlanetarySystemProps = {
 };
 
 export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemProps) {
+  const centerX = 250;
+  const centerY = 250;
+
   // Planets orbiting around AI center
   const planets = [
     {
@@ -16,7 +19,7 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
       size: 45,
       color: '#10b981',
       duration: 6,
-      delay: 0
+      startAngle: 0
     },
     {
       name: 'Час',
@@ -25,7 +28,7 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
       size: 40,
       color: '#f59e0b',
       duration: 8,
-      delay: 0.3
+      startAngle: 72
     },
     {
       name: 'Дані',
@@ -34,7 +37,7 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
       size: 42,
       color: '#3b82f6',
       duration: 10,
-      delay: 0.6
+      startAngle: 144
     },
     {
       name: 'Якість',
@@ -43,7 +46,7 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
       size: 38,
       color: '#a855f7',
       duration: 7,
-      delay: 0.9
+      startAngle: 216
     },
     {
       name: 'Ріст',
@@ -52,7 +55,7 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
       size: 41,
       color: '#ec4899',
       duration: 9,
-      delay: 1.2
+      startAngle: 288
     },
   ];
 
@@ -100,8 +103,8 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
 
         {/* Background pulsing circle */}
         <motion.circle
-          cx="250"
-          cy="250"
+          cx={centerX}
+          cy={centerY}
           r="210"
           fill="url(#orbitGradient)"
           initial={{ scale: 0, opacity: 0 }}
@@ -121,8 +124,8 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
         {planets.map((planet, i) => (
           <motion.circle
             key={`orbit-${i}`}
-            cx="250"
-            cy="250"
+            cx={centerX}
+            cy={centerY}
             r={planet.orbitRadius}
             fill="none"
             stroke="rgba(96, 165, 250, 0.2)"
@@ -143,7 +146,9 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
 
         {/* Orbiting planets */}
         {planets.map((planet, i) => {
-          const angle = (i * 72) * (Math.PI / 180); // Distribute evenly
+          // Calculate animation values for full rotation
+          const startAngleRad = (planet.startAngle * Math.PI) / 180;
+          const endAngleRad = startAngleRad + 2 * Math.PI;
 
           return (
             <g key={`planet-${i}`}>
@@ -154,125 +159,141 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
                   scale: 1,
                 }}
                 transition={{
-                  delay: delay + 1 + planet.delay,
+                  delay: delay + 1 + i * 0.2,
                   duration: 0.5
                 }}
               >
-                <motion.g
+                {/* Planet glow trail */}
+                <motion.circle
+                  r={planet.size / 2 + 8}
+                  fill={planet.color}
+                  opacity="0.2"
+                  filter="url(#planetGlow)"
                   animate={{
-                    rotate: 360,
+                    cx: [
+                      centerX + planet.orbitRadius * Math.cos(startAngleRad),
+                      centerX + planet.orbitRadius * Math.cos(endAngleRad),
+                    ],
+                    cy: [
+                      centerY + planet.orbitRadius * Math.sin(startAngleRad),
+                      centerY + planet.orbitRadius * Math.sin(endAngleRad),
+                    ],
                   }}
                   transition={{
                     duration: planet.duration,
                     repeat: Infinity,
                     ease: "linear",
-                    delay: delay + planet.delay
                   }}
-                  style={{ originX: '250px', originY: '250px' }}
+                />
+
+                {/* Planet outer ring */}
+                <motion.circle
+                  r={planet.size / 2 + 3}
+                  fill="none"
+                  stroke={planet.color}
+                  strokeWidth="2"
+                  animate={{
+                    cx: [
+                      centerX + planet.orbitRadius * Math.cos(startAngleRad),
+                      centerX + planet.orbitRadius * Math.cos(endAngleRad),
+                    ],
+                    cy: [
+                      centerY + planet.orbitRadius * Math.sin(startAngleRad),
+                      centerY + planet.orbitRadius * Math.sin(endAngleRad),
+                    ],
+                    opacity: [0.6, 0.9, 0.6],
+                    scale: [1, 1.15, 1],
+                  }}
+                  transition={{
+                    cx: { duration: planet.duration, repeat: Infinity, ease: "linear" },
+                    cy: { duration: planet.duration, repeat: Infinity, ease: "linear" },
+                    opacity: { duration: 2, repeat: Infinity, ease: "easeInOut" },
+                    scale: { duration: 2, repeat: Infinity, ease: "easeInOut" },
+                  }}
+                />
+
+                {/* Planet body */}
+                <motion.circle
+                  r={planet.size / 2}
+                  fill={planet.color}
+                  filter="url(#planetGlow)"
+                  animate={{
+                    cx: [
+                      centerX + planet.orbitRadius * Math.cos(startAngleRad),
+                      centerX + planet.orbitRadius * Math.cos(endAngleRad),
+                    ],
+                    cy: [
+                      centerY + planet.orbitRadius * Math.sin(startAngleRad),
+                      centerY + planet.orbitRadius * Math.sin(endAngleRad),
+                    ],
+                    scale: [1, 1.08, 1],
+                  }}
+                  transition={{
+                    cx: { duration: planet.duration, repeat: Infinity, ease: "linear" },
+                    cy: { duration: planet.duration, repeat: Infinity, ease: "linear" },
+                    scale: { duration: 2, repeat: Infinity, ease: "easeInOut" },
+                  }}
+                />
+
+                {/* Icon - using foreignObject to keep upright */}
+                <motion.g
+                  animate={{
+                    x: [
+                      centerX + planet.orbitRadius * Math.cos(startAngleRad),
+                      centerX + planet.orbitRadius * Math.cos(endAngleRad),
+                    ],
+                    y: [
+                      centerY + planet.orbitRadius * Math.sin(startAngleRad),
+                      centerY + planet.orbitRadius * Math.sin(endAngleRad),
+                    ],
+                  }}
+                  transition={{
+                    duration: planet.duration,
+                    repeat: Infinity,
+                    ease: "linear",
+                  }}
                 >
-                  {/* Planet glow trail */}
-                  <motion.circle
-                    cx={250 + planet.orbitRadius * Math.cos(angle)}
-                    cy={250 + planet.orbitRadius * Math.sin(angle)}
-                    r={planet.size / 2 + 8}
-                    fill={planet.color}
-                    opacity="0.2"
-                    filter="url(#planetGlow)"
-                  />
-
-                  {/* Planet outer ring */}
-                  <motion.circle
-                    cx={250 + planet.orbitRadius * Math.cos(angle)}
-                    cy={250 + planet.orbitRadius * Math.sin(angle)}
-                    r={planet.size / 2 + 3}
-                    fill="none"
-                    stroke={planet.color}
-                    strokeWidth="2"
-                    opacity="0.6"
-                    animate={{
-                      scale: [1, 1.15, 1],
-                      opacity: [0.6, 0.9, 0.6]
-                    }}
-                    transition={{
-                      duration: 2,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                  />
-
-                  {/* Planet body */}
-                  <motion.circle
-                    cx={250 + planet.orbitRadius * Math.cos(angle)}
-                    cy={250 + planet.orbitRadius * Math.sin(angle)}
-                    r={planet.size / 2}
-                    fill={planet.color}
-                    filter="url(#planetGlow)"
-                    animate={{
-                      scale: [1, 1.08, 1],
-                    }}
-                    transition={{
-                      duration: 2,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                  />
-
-                  {/* Icon container - counter-rotate to keep upright */}
-                  <motion.g
-                    animate={{
-                      rotate: -360,
-                    }}
-                    transition={{
-                      duration: planet.duration,
-                      repeat: Infinity,
-                      ease: "linear",
-                      delay: delay + planet.delay
-                    }}
-                    style={{
-                      originX: `${250 + planet.orbitRadius * Math.cos(angle)}px`,
-                      originY: `${250 + planet.orbitRadius * Math.sin(angle)}px`
-                    }}
+                  <text
+                    x="0"
+                    y="0"
+                    fontSize="20"
+                    textAnchor="middle"
+                    dominantBaseline="central"
                   >
-                    <text
-                      x={250 + planet.orbitRadius * Math.cos(angle)}
-                      y={250 + planet.orbitRadius * Math.sin(angle)}
-                      fontSize="20"
-                      textAnchor="middle"
-                      dominantBaseline="central"
-                    >
-                      {planet.icon}
-                    </text>
-                  </motion.g>
+                    {planet.icon}
+                  </text>
+                </motion.g>
 
-                  {/* Planet label - counter-rotate */}
-                  <motion.g
-                    animate={{
-                      rotate: -360,
-                    }}
-                    transition={{
-                      duration: planet.duration,
-                      repeat: Infinity,
-                      ease: "linear",
-                      delay: delay + planet.delay
-                    }}
-                    style={{
-                      originX: `${250 + planet.orbitRadius * Math.cos(angle)}px`,
-                      originY: `${250 + planet.orbitRadius * Math.sin(angle)}px`
-                    }}
+                {/* Planet label */}
+                <motion.g
+                  animate={{
+                    x: [
+                      centerX + planet.orbitRadius * Math.cos(startAngleRad),
+                      centerX + planet.orbitRadius * Math.cos(endAngleRad),
+                    ],
+                    y: [
+                      centerY + planet.orbitRadius * Math.sin(startAngleRad) + planet.size / 2 + 15,
+                      centerY + planet.orbitRadius * Math.sin(endAngleRad) + planet.size / 2 + 15,
+                    ],
+                  }}
+                  transition={{
+                    duration: planet.duration,
+                    repeat: Infinity,
+                    ease: "linear",
+                  }}
+                >
+                  <text
+                    x="0"
+                    y="0"
+                    fontSize="11"
+                    fontWeight="600"
+                    fill={planet.color}
+                    textAnchor="middle"
+                    fontFamily="monospace"
+                    opacity="0.9"
                   >
-                    <text
-                      x={250 + planet.orbitRadius * Math.cos(angle)}
-                      y={250 + planet.orbitRadius * Math.sin(angle) + planet.size / 2 + 15}
-                      fontSize="11"
-                      fontWeight="600"
-                      fill={planet.color}
-                      textAnchor="middle"
-                      fontFamily="monospace"
-                      opacity="0.9"
-                    >
-                      {planet.name.toUpperCase()}
-                    </text>
-                  </motion.g>
+                    {planet.name.toUpperCase()}
+                  </text>
                 </motion.g>
               </motion.g>
             </g>
@@ -285,8 +306,8 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
           {[0, 1, 2].map((index) => (
             <motion.circle
               key={`ring-${index}`}
-              cx="250"
-              cy="250"
+              cx={centerX}
+              cy={centerY}
               r="50"
               fill="none"
               stroke="rgba(96, 165, 250, 0.4)"
@@ -307,8 +328,8 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
 
           {/* Core glow background */}
           <motion.circle
-            cx="250"
-            cy="250"
+            cx={centerX}
+            cy={centerY}
             r="45"
             fill="url(#aiCenterGradient)"
             filter="url(#centerGlow)"
@@ -325,8 +346,8 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
 
           {/* Core inner circle */}
           <motion.circle
-            cx="250"
-            cy="250"
+            cx={centerX}
+            cy={centerY}
             r="40"
             fill="rgba(59, 130, 246, 0.9)"
             initial={{ scale: 0 }}
@@ -336,8 +357,8 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
 
           {/* Core border */}
           <motion.circle
-            cx="250"
-            cy="250"
+            cx={centerX}
+            cy={centerY}
             r="40"
             fill="none"
             stroke="rgba(255, 255, 255, 0.5)"
@@ -356,8 +377,8 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
 
           {/* AI Text */}
           <motion.text
-            x="250"
-            y="250"
+            x={centerX}
+            y={centerY}
             fontSize="32"
             fontWeight="bold"
             fill="white"
@@ -392,14 +413,14 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
                 animate={{
                   opacity: [0, 1, 0],
                   cx: [
-                    250 + radius * Math.cos(particleAngle),
-                    250 + (radius + 10) * Math.cos(particleAngle),
-                    250 + radius * Math.cos(particleAngle)
+                    centerX + radius * Math.cos(particleAngle),
+                    centerX + (radius + 10) * Math.cos(particleAngle),
+                    centerX + radius * Math.cos(particleAngle)
                   ],
                   cy: [
-                    250 + radius * Math.sin(particleAngle),
-                    250 + (radius + 10) * Math.sin(particleAngle),
-                    250 + radius * Math.sin(particleAngle)
+                    centerY + radius * Math.sin(particleAngle),
+                    centerY + (radius + 10) * Math.sin(particleAngle),
+                    centerY + radius * Math.sin(particleAngle)
                   ],
                 }}
                 transition={{
@@ -414,28 +435,39 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
 
           {/* Energy beams to planets */}
           {planets.slice(0, 3).map((planet, i) => {
-            const angle = (i * 72) * (Math.PI / 180);
+            const startAngleRad = (planet.startAngle * Math.PI) / 180;
+            const endAngleRad = startAngleRad + 2 * Math.PI;
 
             return (
               <motion.line
                 key={`beam-${i}`}
-                x1="200"
-                y1="200"
-                x2={250 + planet.orbitRadius * Math.cos(angle)}
-                y2={250 + planet.orbitRadius * Math.sin(angle)}
+                x1={centerX}
+                y1={centerY}
                 stroke={planet.color}
                 strokeWidth="2"
                 opacity="0"
                 filter="url(#planetGlow)"
                 animate={{
+                  x2: [
+                    centerX + planet.orbitRadius * Math.cos(startAngleRad),
+                    centerX + planet.orbitRadius * Math.cos(endAngleRad),
+                  ],
+                  y2: [
+                    centerY + planet.orbitRadius * Math.sin(startAngleRad),
+                    centerY + planet.orbitRadius * Math.sin(endAngleRad),
+                  ],
                   opacity: [0, 0.6, 0],
                 }}
                 transition={{
-                  duration: 1.5,
-                  repeat: Infinity,
-                  delay: delay + 3 + i * 1.5,
-                  ease: "easeInOut",
-                  repeatDelay: 3
+                  x2: { duration: planet.duration, repeat: Infinity, ease: "linear" },
+                  y2: { duration: planet.duration, repeat: Infinity, ease: "linear" },
+                  opacity: {
+                    duration: 1.5,
+                    repeat: Infinity,
+                    delay: delay + 3 + i * 1.5,
+                    ease: "easeInOut",
+                    repeatDelay: 3
+                  }
                 }}
               />
             );
@@ -445,30 +477,49 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
         {/* Connection lines between some planets */}
         {planets.slice(0, 3).map((planet, i) => {
           const nextPlanet = planets[(i + 1) % 3];
-          const angle1 = (i * 72) * (Math.PI / 180);
-          const angle2 = ((i + 1) * 72) * (Math.PI / 180);
+          const angle1Start = (planet.startAngle * Math.PI) / 180;
+          const angle1End = angle1Start + 2 * Math.PI;
+          const angle2Start = (nextPlanet.startAngle * Math.PI) / 180;
+          const angle2End = angle2Start + 2 * Math.PI;
 
           return (
             <motion.line
               key={`connection-${i}`}
-              x1={250 + planet.orbitRadius * Math.cos(angle1)}
-              y1={250 + planet.orbitRadius * Math.sin(angle1)}
-              x2={250 + nextPlanet.orbitRadius * Math.cos(angle2)}
-              y2={250 + nextPlanet.orbitRadius * Math.sin(angle2)}
               stroke="rgba(96, 165, 250, 0.2)"
               strokeWidth="1"
               strokeDasharray="3 3"
-              initial={{ pathLength: 0, opacity: 0 }}
+              initial={{ opacity: 0 }}
               animate={{
-                pathLength: [0, 1, 0],
+                x1: [
+                  centerX + planet.orbitRadius * Math.cos(angle1Start),
+                  centerX + planet.orbitRadius * Math.cos(angle1End),
+                ],
+                y1: [
+                  centerY + planet.orbitRadius * Math.sin(angle1Start),
+                  centerY + planet.orbitRadius * Math.sin(angle1End),
+                ],
+                x2: [
+                  centerX + nextPlanet.orbitRadius * Math.cos(angle2Start),
+                  centerX + nextPlanet.orbitRadius * Math.cos(angle2End),
+                ],
+                y2: [
+                  centerY + nextPlanet.orbitRadius * Math.sin(angle2Start),
+                  centerY + nextPlanet.orbitRadius * Math.sin(angle2End),
+                ],
                 opacity: [0, 0.5, 0],
               }}
               transition={{
-                duration: 3,
-                repeat: Infinity,
-                delay: delay + 4 + i * 0.8,
-                ease: "easeInOut",
-                repeatDelay: 2
+                x1: { duration: planet.duration, repeat: Infinity, ease: "linear" },
+                y1: { duration: planet.duration, repeat: Infinity, ease: "linear" },
+                x2: { duration: nextPlanet.duration, repeat: Infinity, ease: "linear" },
+                y2: { duration: nextPlanet.duration, repeat: Infinity, ease: "linear" },
+                opacity: {
+                  duration: 3,
+                  repeat: Infinity,
+                  delay: delay + 4 + i * 0.8,
+                  ease: "easeInOut",
+                  repeatDelay: 2
+                }
               }}
             />
           );
