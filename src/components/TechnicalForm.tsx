@@ -50,6 +50,8 @@ export function TechnicalForm() {
     message: ''
   });
   const [focusedField, setFocusedField] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const fieldVariants = {
     hidden: {
       opacity: 0,
@@ -108,6 +110,68 @@ export function TechnicalForm() {
       [e.target.name]: e.target.value
     }));
   };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    // Валідація
+    if (!formData.name || !formData.email || !formData.message) {
+      setSubmitStatus('error');
+      setTimeout(() => setSubmitStatus('idle'), 3000);
+      return;
+    }
+
+    setIsSubmitting(true);
+    setSubmitStatus('idle');
+
+    try {
+      const TELEGRAM_BOT_TOKEN = '8506286516:AAF2oVQTjB4ODGCw8sjTw4DnOLtcWsuynIA';
+      const TELEGRAM_CHAT_ID = '890043363';
+
+      const message = `
+🔔 Новий запит з форми!
+
+👤 Ім'я: ${formData.name}
+📧 Email: ${formData.email}
+🏢 Компанія: ${formData.company}
+💬 Повідомлення: ${formData.message}
+      `.trim();
+
+      const response = await fetch(
+        `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            chat_id: TELEGRAM_CHAT_ID,
+            text: message,
+            parse_mode: 'HTML',
+          }),
+        }
+      );
+
+      if (response.ok) {
+        setSubmitStatus('success');
+        setFormData({
+          name: '',
+          email: '',
+          company: '',
+          message: ''
+        });
+        setTimeout(() => setSubmitStatus('idle'), 5000);
+      } else {
+        throw new Error('Failed to send message');
+      }
+    } catch (error) {
+      console.error('Error sending to Telegram:', error);
+      setSubmitStatus('error');
+      setTimeout(() => setSubmitStatus('idle'), 5000);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
   return (
     <div ref={ref} className="max-w-2xl mx-auto">
       {/* Form header */}
@@ -140,7 +204,7 @@ export function TechnicalForm() {
         </div>
       </motion.div>
 
-      <form className="space-y-6">
+      <form className="space-y-6" onSubmit={handleSubmit}>
         {fields.map((field, i) =>
         <motion.div
           key={field.name}
@@ -251,7 +315,11 @@ export function TechnicalForm() {
           initial="hidden"
           animate={isInView ? 'visible' : 'hidden'}>
 
-          <button type="submit" className="relative w-full group">
+          <button
+            type="submit"
+            className="relative w-full group"
+            disabled={isSubmitting}
+          >
             {/* Button border animation */}
             <svg
               className="absolute inset-0 w-full h-full pointer-events-none"
@@ -264,30 +332,45 @@ export function TechnicalForm() {
                 height="100%"
                 rx="4"
                 fill="none"
-                stroke="rgba(37, 99, 235, 0.6)"
+                stroke={
+                  submitStatus === 'success' ? 'rgba(34, 197, 94, 0.6)' :
+                  submitStatus === 'error' ? 'rgba(239, 68, 68, 0.6)' :
+                  'rgba(37, 99, 235, 0.6)'
+                }
                 strokeWidth="2"
                 className="transition-all duration-300 group-hover:stroke-blue-400" />
 
             </svg>
 
-            <div className="relative bg-blue-600/20 hover:bg-blue-600/30 transition-colors duration-300 rounded py-4 px-8">
+            <div className={`relative ${
+              submitStatus === 'success' ? 'bg-green-600/20' :
+              submitStatus === 'error' ? 'bg-red-600/20' :
+              'bg-blue-600/20 hover:bg-blue-600/30'
+            } transition-colors duration-300 rounded py-4 px-8`}>
               <div className="flex items-center justify-center gap-4">
                 <span className="font-mono text-xs text-blue-400/60">
-                  CMD.SUBMIT
+                  {isSubmitting ? 'SENDING...' :
+                   submitStatus === 'success' ? 'SUCCESS' :
+                   submitStatus === 'error' ? 'ERROR' :
+                   'CMD.SUBMIT'}
                 </span>
                 <span className="text-white font-medium tracking-wide">
-                  Надіслати Запит
+                  {isSubmitting ? 'Відправка...' :
+                   submitStatus === 'success' ? 'Успішно надіслано!' :
+                   submitStatus === 'error' ? 'Помилка. Спробуйте ще' :
+                   'Надіслати Запит'}
                 </span>
-                <motion.div
-                  className="w-6 h-px bg-blue-400"
-                  animate={{
-                    scaleX: [1, 1.5, 1]
-                  }}
-                  transition={{
-                    duration: 1.5,
-                    repeat: Infinity
-                  }} />
-
+                {!isSubmitting && submitStatus === 'idle' && (
+                  <motion.div
+                    className="w-6 h-px bg-blue-400"
+                    animate={{
+                      scaleX: [1, 1.5, 1]
+                    }}
+                    transition={{
+                      duration: 1.5,
+                      repeat: Infinity
+                    }} />
+                )}
               </div>
             </div>
 
