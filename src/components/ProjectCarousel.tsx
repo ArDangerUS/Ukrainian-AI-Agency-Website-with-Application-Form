@@ -72,7 +72,7 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
   return (
     <div className="relative w-full overflow-hidden">
       {/* Main carousel container */}
-      <div className="relative min-h-[500px] flex items-center justify-center">
+      <div className="relative min-h-[600px] sm:min-h-[550px] md:min-h-[500px] flex items-center justify-center">
         <AnimatePresence initial={false} custom={direction}>
           <motion.div
             key={currentIndex}
@@ -98,7 +98,7 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
                 paginate(-1);
               }
             }}
-            className="absolute w-full px-4"
+            className="absolute w-full px-2 sm:px-4"
           >
             <div className="max-w-5xl mx-auto">
               <motion.div
@@ -108,40 +108,42 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
                 transition={{ delay: 0.2 }}
               >
                 {/* Technical header */}
-                <div className="border-b border-blue-500/30 px-6 py-4 flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <div className="font-mono text-xs text-blue-400/60 tracking-widest">
-                      {currentProject.code}
+                <div className="border-b border-blue-500/30 px-3 sm:px-6 py-3 sm:py-4">
+                  <div className="flex items-center justify-between flex-wrap gap-2">
+                    <div className="flex items-center gap-2 sm:gap-4">
+                      <div className="font-mono text-[10px] sm:text-xs text-blue-400/60 tracking-widest">
+                        {currentProject.code}
+                      </div>
+                      <div className="w-px h-4 bg-blue-500/30" />
+                      <div className="inline-flex items-center gap-2 px-2 sm:px-3 py-1 rounded-full bg-blue-500/20 border border-blue-500/30">
+                        <div className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
+                        <span className="font-mono text-[10px] sm:text-xs text-blue-400">
+                          {currentProject.category}
+                        </span>
+                      </div>
                     </div>
-                    <div className="w-px h-4 bg-blue-500/30" />
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-500/30">
-                      <div className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
-                      <span className="font-mono text-xs text-blue-400">
-                        {currentProject.category}
-                      </span>
+                    <div className="flex gap-1.5 sm:gap-2 flex-wrap">
+                      {currentProject.technologies.map((tech, i) => (
+                        <motion.div
+                          key={i}
+                          className="px-1.5 sm:px-2 py-0.5 sm:py-1 text-[9px] sm:text-[10px] font-mono bg-blue-500/10 text-blue-400/60 rounded border border-blue-500/20"
+                          initial={{ opacity: 0, scale: 0.8 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          transition={{ delay: 0.3 + i * 0.1 }}
+                        >
+                          {tech}
+                        </motion.div>
+                      ))}
                     </div>
-                  </div>
-                  <div className="flex gap-2">
-                    {currentProject.technologies.map((tech, i) => (
-                      <motion.div
-                        key={i}
-                        className="px-2 py-1 text-[10px] font-mono bg-blue-500/10 text-blue-400/60 rounded border border-blue-500/20"
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: 0.3 + i * 0.1 }}
-                      >
-                        {tech}
-                      </motion.div>
-                    ))}
                   </div>
                 </div>
 
-                <div className="p-8">
-                  <div className="grid md:grid-cols-2 gap-8">
+                <div className="p-4 sm:p-6 md:p-8">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
                     {/* Left side - Project details */}
                     <div>
                       <motion.h3
-                        className="text-2xl font-bold text-white mb-4"
+                        className="text-xl sm:text-2xl font-bold text-white mb-3 sm:mb-4"
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.3 }}
@@ -150,7 +152,7 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
                       </motion.h3>
 
                       <motion.p
-                        className="text-gray-400 leading-relaxed mb-6"
+                        className="text-sm sm:text-base text-gray-400 leading-relaxed mb-4 sm:mb-6"
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.4 }}
@@ -159,15 +161,15 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
                       </motion.p>
 
                       <motion.div
-                        className="border-l-2 border-blue-500/50 pl-4 mb-6"
+                        className="border-l-2 border-blue-500/50 pl-3 sm:pl-4 mb-4 sm:mb-6"
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.5 }}
                       >
-                        <div className="font-mono text-xs text-blue-400/60 mb-2">
+                        <div className="font-mono text-[10px] sm:text-xs text-blue-400/60 mb-1 sm:mb-2">
                           ВПЛИВ
                         </div>
-                        <p className="text-blue-400 font-medium">
+                        <p className="text-sm sm:text-base text-blue-400 font-medium">
                           {currentProject.impact}
                         </p>
                       </motion.div>
@@ -175,10 +177,10 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
 
                     {/* Right side - Metrics */}
                     <div>
-                      <div className="font-mono text-xs text-blue-400/60 mb-4 tracking-widest">
+                      <div className="font-mono text-[10px] sm:text-xs text-blue-400/60 mb-3 sm:mb-4 tracking-widest">
                         ТЕХНІЧНІ ПОКАЗНИКИ
                       </div>
-                      <div className="space-y-4">
+                      <div className="space-y-3 sm:space-y-4">
                         {currentProject.metrics.map((metric, i) => (
                           <motion.div
                             key={i}
@@ -187,11 +189,11 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: 0.4 + i * 0.1 }}
                           >
-                            <div className="flex items-center justify-between mb-2">
-                              <span className="font-mono text-sm text-gray-400">
+                            <div className="flex items-center justify-between mb-1.5 sm:mb-2">
+                              <span className="font-mono text-xs sm:text-sm text-gray-400">
                                 {metric.label}
                               </span>
-                              <span className="font-mono text-xl text-blue-400 font-bold">
+                              <span className="font-mono text-lg sm:text-xl text-blue-400 font-bold">
                                 {metric.value}
                               </span>
                             </div>
@@ -209,14 +211,14 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
 
                       {/* Visual tech indicator */}
                       <motion.div
-                        className="mt-6 p-4 bg-blue-500/5 rounded border border-blue-500/20"
+                        className="mt-4 sm:mt-6 p-3 sm:p-4 bg-blue-500/5 rounded border border-blue-500/20"
                         initial={{ opacity: 0, scale: 0.9 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ delay: 0.7 }}
                       >
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-2 sm:gap-3">
                           <motion.div
-                            className="w-3 h-3 rounded-full bg-green-400"
+                            className="w-2.5 sm:w-3 h-2.5 sm:h-3 rounded-full bg-green-400"
                             animate={{
                               scale: [1, 1.2, 1],
                               opacity: [1, 0.7, 1],
@@ -226,7 +228,7 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
                               repeat: Infinity,
                             }}
                           />
-                          <span className="font-mono text-xs text-green-400">
+                          <span className="font-mono text-[10px] sm:text-xs text-green-400">
                             SYSTEM.ACTIVE
                           </span>
                         </div>
@@ -235,49 +237,49 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
                   </div>
                 </div>
 
-                {/* Corner accents */}
-                <div className="absolute top-0 left-0 w-8 h-8 border-l-2 border-t-2 border-blue-400/40" />
-                <div className="absolute top-0 right-0 w-8 h-8 border-r-2 border-t-2 border-blue-400/40" />
-                <div className="absolute bottom-0 left-0 w-8 h-8 border-l-2 border-b-2 border-blue-400/40" />
-                <div className="absolute bottom-0 right-0 w-8 h-8 border-r-2 border-b-2 border-blue-400/40" />
+                {/* Corner accents - hidden on mobile, visible on tablet+ */}
+                <div className="hidden sm:block absolute top-0 left-0 w-6 sm:w-8 h-6 sm:h-8 border-l-2 border-t-2 border-blue-400/40" />
+                <div className="hidden sm:block absolute top-0 right-0 w-6 sm:w-8 h-6 sm:h-8 border-r-2 border-t-2 border-blue-400/40" />
+                <div className="hidden sm:block absolute bottom-0 left-0 w-6 sm:w-8 h-6 sm:h-8 border-l-2 border-b-2 border-blue-400/40" />
+                <div className="hidden sm:block absolute bottom-0 right-0 w-6 sm:w-8 h-6 sm:h-8 border-r-2 border-b-2 border-blue-400/40" />
               </motion.div>
             </div>
           </motion.div>
         </AnimatePresence>
       </div>
 
-      {/* Navigation buttons */}
-      <div className="absolute top-1/2 -translate-y-1/2 left-4 right-4 flex items-center justify-between pointer-events-none">
+      {/* Navigation buttons - smaller on mobile */}
+      <div className="absolute top-1/2 -translate-y-1/2 left-1 sm:left-4 right-1 sm:right-4 flex items-center justify-between pointer-events-none">
         <motion.button
-          className="pointer-events-auto group relative w-12 h-12 flex items-center justify-center bg-blue-500/20 hover:bg-blue-500/30 border border-blue-500/30 rounded-lg transition-colors"
+          className="pointer-events-auto group relative w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center bg-blue-500/20 hover:bg-blue-500/30 border border-blue-500/30 rounded-lg transition-colors"
           onClick={() => paginate(-1)}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
-          <ChevronLeft className="w-6 h-6 text-blue-400" />
+          <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6 text-blue-400" />
           <div className="absolute inset-0 rounded-lg bg-blue-400/0 group-hover:bg-blue-400/5 transition-colors" />
         </motion.button>
 
         <motion.button
-          className="pointer-events-auto group relative w-12 h-12 flex items-center justify-center bg-blue-500/20 hover:bg-blue-500/30 border border-blue-500/30 rounded-lg transition-colors"
+          className="pointer-events-auto group relative w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center bg-blue-500/20 hover:bg-blue-500/30 border border-blue-500/30 rounded-lg transition-colors"
           onClick={() => paginate(1)}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
-          <ChevronRight className="w-6 h-6 text-blue-400" />
+          <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 text-blue-400" />
           <div className="absolute inset-0 rounded-lg bg-blue-400/0 group-hover:bg-blue-400/5 transition-colors" />
         </motion.button>
       </div>
 
       {/* Progress indicators */}
-      <div className="flex items-center justify-center gap-3 mt-8">
+      <div className="flex items-center justify-center gap-2 sm:gap-3 mt-6 sm:mt-8">
         {projects.map((_, i) => (
           <motion.button
             key={i}
             className={`h-1 rounded-full transition-all ${
               i === currentIndex
-                ? 'w-12 bg-blue-400'
-                : 'w-8 bg-blue-400/30 hover:bg-blue-400/50'
+                ? 'w-8 sm:w-12 bg-blue-400'
+                : 'w-6 sm:w-8 bg-blue-400/30 hover:bg-blue-400/50'
             }`}
             onClick={() => {
               setDirection(i > currentIndex ? 1 : -1);
@@ -290,8 +292,8 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
       </div>
 
       {/* Project counter */}
-      <div className="text-center mt-4">
-        <span className="font-mono text-xs text-blue-400/60">
+      <div className="text-center mt-3 sm:mt-4">
+        <span className="font-mono text-[10px] sm:text-xs text-blue-400/60">
           {String(currentIndex + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
         </span>
       </div>
