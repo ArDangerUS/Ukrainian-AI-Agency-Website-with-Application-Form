@@ -161,22 +161,17 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
                   duration: 0.5
                 }}
               >
-                {/* Rotating group around center using SVG transform */}
-                <motion.g
-                  animate={{
-                    rotate: [0, 360],
-                  }}
-                  transition={{
-                    duration: planet.duration,
-                    repeat: Infinity,
-                    ease: "linear",
-                  }}
-                  // SVG transform origin - no units!
-                  style={{
-                    transformOrigin: `${centerX} ${centerY}`,
-                    transformBox: 'fill-box',
-                  }}
-                >
+                {/* Rotating group using native SVG animation */}
+                <g>
+                  <animateTransform
+                    attributeName="transform"
+                    type="rotate"
+                    from={`0 ${centerX} ${centerY}`}
+                    to={`360 ${centerX} ${centerY}`}
+                    dur={`${planet.duration}s`}
+                    repeatCount="indefinite"
+                  />
+
                   {/* Planet glow trail */}
                   <circle
                     cx={planetX}
@@ -226,19 +221,16 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
                   />
 
                   {/* Counter-rotating group to keep icon and text upright */}
-                  <motion.g
-                    animate={{
-                      rotate: [0, -360],
-                    }}
-                    transition={{
-                      duration: planet.duration,
-                      repeat: Infinity,
-                      ease: "linear",
-                    }}
-                    style={{
-                      transformOrigin: `${planetX} ${planetY}`,
-                    }}
-                  >
+                  <g>
+                    <animateTransform
+                      attributeName="transform"
+                      type="rotate"
+                      from={`0 ${planetX} ${planetY}`}
+                      to={`-360 ${planetX} ${planetY}`}
+                      dur={`${planet.duration}s`}
+                      repeatCount="indefinite"
+                    />
+
                     {/* Icon */}
                     <text
                       x={planetX}
@@ -263,8 +255,8 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
                     >
                       {planet.name.toUpperCase()}
                     </text>
-                  </motion.g>
-                </motion.g>
+                  </g>
+                </g>
               </motion.g>
             </g>
           );
@@ -335,7 +327,7 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
           />
 
           {/* Core border */}
-          <motion.circle
+          <circle
             cx={centerX}
             cy={centerY}
             r="40"
@@ -343,19 +335,16 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
             stroke="rgba(255, 255, 255, 0.5)"
             strokeWidth="2"
             strokeDasharray="4 4"
-            initial={{ scale: 0 }}
-            animate={{
-              scale: 1,
-              rotate: 360
-            }}
-            transition={{
-              scale: { duration: 0.6, delay: delay + 0.7 },
-              rotate: { duration: 20, repeat: Infinity, ease: "linear" }
-            }}
-            style={{
-              transformOrigin: `${centerX} ${centerY}`,
-            }}
-          />
+          >
+            <animateTransform
+              attributeName="transform"
+              type="rotate"
+              from={`0 ${centerX} ${centerY}`}
+              to={`360 ${centerX} ${centerY}`}
+              dur="20s"
+              repeatCount="indefinite"
+            />
+          </circle>
 
           {/* AI Text */}
           <motion.text
