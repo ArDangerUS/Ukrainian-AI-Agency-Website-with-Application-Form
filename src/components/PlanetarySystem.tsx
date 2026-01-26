@@ -15,9 +15,9 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
     {
       name: 'Гроші',
       icon: '💰',
-      orbitRadius: 110,
+      orbitRadius: 140,
       size: 45,
-      color: '#10b981',
+      color: '#60a5fa',
       duration: 12,
       startAngle: 0
     },
@@ -26,7 +26,7 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
       icon: '⚡',
       orbitRadius: 150,
       size: 40,
-      color: '#f59e0b',
+      color: '#3b82f6',
       duration: 16,
       startAngle: 72
     },
@@ -35,7 +35,7 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
       icon: '📊',
       orbitRadius: 185,
       size: 42,
-      color: '#3b82f6',
+      color: '#2563eb',
       duration: 20,
       startAngle: 144
     },
@@ -44,7 +44,7 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
       icon: '⭐',
       orbitRadius: 135,
       size: 38,
-      color: '#a855f7',
+      color: '#1d4ed8',
       duration: 14,
       startAngle: 216
     },
@@ -53,7 +53,7 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
       icon: '📈',
       orbitRadius: 165,
       size: 41,
-      color: '#ec4899',
+      color: '#06b6d4',
       duration: 18,
       startAngle: 288
     },

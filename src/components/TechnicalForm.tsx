@@ -115,7 +115,7 @@ export function TechnicalForm() {
     e.preventDefault();
 
     // Валідація
-    if (!formData.name || !formData.email || !formData.message) {
+    if (!formData.name || !formData.email) {
       setSubmitStatus('error');
       setTimeout(() => setSubmitStatus('idle'), 3000);
       return;
