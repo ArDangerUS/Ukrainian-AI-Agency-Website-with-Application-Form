@@ -72,7 +72,7 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
   return (
     <div className="relative w-full overflow-hidden">
       {/* Main carousel container */}
-      <div className="relative min-h-[600px] sm:min-h-[550px] md:min-h-[500px] flex items-center justify-center">
+      <div className="relative min-h-[450px] sm:min-h-[500px] md:min-h-[500px] flex items-center justify-center">
         <AnimatePresence initial={false} custom={direction}>
           <motion.div
             key={currentIndex}
@@ -138,12 +138,12 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
                   </div>
                 </div>
 
-                <div className="p-4 sm:p-6 md:p-8">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                <div className="p-3 sm:p-6 md:p-8">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
                     {/* Left side - Project details */}
                     <div>
                       <motion.h3
-                        className="text-xl sm:text-2xl font-bold text-white mb-3 sm:mb-4"
+                        className="text-lg sm:text-2xl font-bold text-white mb-2 sm:mb-4 leading-tight"
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.3 }}
@@ -152,7 +152,7 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
                       </motion.h3>
 
                       <motion.p
-                        className="text-sm sm:text-base text-gray-400 leading-relaxed mb-4 sm:mb-6"
+                        className="text-xs sm:text-base text-gray-400 leading-snug sm:leading-relaxed mb-3 sm:mb-6 line-clamp-4 sm:line-clamp-none"
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.4 }}
@@ -161,15 +161,15 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
                       </motion.p>
 
                       <motion.div
-                        className="border-l-2 border-blue-500/50 pl-3 sm:pl-4 mb-4 sm:mb-6"
+                        className="border-l-2 border-blue-500/50 pl-2 sm:pl-4 mb-3 sm:mb-6"
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.5 }}
                       >
-                        <div className="font-mono text-[10px] sm:text-xs text-blue-400/60 mb-1 sm:mb-2">
+                        <div className="font-mono text-[9px] sm:text-xs text-blue-400/60 mb-1 sm:mb-2">
                           ВПЛИВ
                         </div>
-                        <p className="text-sm sm:text-base text-blue-400 font-medium">
+                        <p className="text-xs sm:text-base text-blue-400 font-medium leading-snug sm:leading-normal line-clamp-2 sm:line-clamp-none">
                           {currentProject.impact}
                         </p>
                       </motion.div>
@@ -177,10 +177,10 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
 
                     {/* Right side - Metrics */}
                     <div>
-                      <div className="font-mono text-[10px] sm:text-xs text-blue-400/60 mb-3 sm:mb-4 tracking-widest">
+                      <div className="font-mono text-[9px] sm:text-xs text-blue-400/60 mb-2 sm:mb-4 tracking-widest">
                         ТЕХНІЧНІ ПОКАЗНИКИ
                       </div>
-                      <div className="space-y-3 sm:space-y-4">
+                      <div className="space-y-2 sm:space-y-4">
                         {currentProject.metrics.map((metric, i) => (
                           <motion.div
                             key={i}
@@ -189,11 +189,11 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: 0.4 + i * 0.1 }}
                           >
-                            <div className="flex items-center justify-between mb-1.5 sm:mb-2">
-                              <span className="font-mono text-xs sm:text-sm text-gray-400">
+                            <div className="flex items-center justify-between mb-1 sm:mb-2">
+                              <span className="font-mono text-[10px] sm:text-sm text-gray-400">
                                 {metric.label}
                               </span>
-                              <span className="font-mono text-lg sm:text-xl text-blue-400 font-bold">
+                              <span className="font-mono text-base sm:text-xl text-blue-400 font-bold">
                                 {metric.value}
                               </span>
                             </div>
@@ -211,14 +211,14 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
 
                       {/* Visual tech indicator */}
                       <motion.div
-                        className="mt-4 sm:mt-6 p-3 sm:p-4 bg-blue-500/5 rounded border border-blue-500/20"
+                        className="mt-2 sm:mt-6 p-2 sm:p-4 bg-blue-500/5 rounded border border-blue-500/20"
                         initial={{ opacity: 0, scale: 0.9 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ delay: 0.7 }}
                       >
-                        <div className="flex items-center gap-2 sm:gap-3">
+                        <div className="flex items-center gap-1.5 sm:gap-3">
                           <motion.div
-                            className="w-2.5 sm:w-3 h-2.5 sm:h-3 rounded-full bg-green-400"
+                            className="w-2 sm:w-3 h-2 sm:h-3 rounded-full bg-green-400"
                             animate={{
                               scale: [1, 1.2, 1],
                               opacity: [1, 0.7, 1],

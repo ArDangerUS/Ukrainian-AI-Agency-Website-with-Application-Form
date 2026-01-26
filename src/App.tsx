@@ -2,7 +2,7 @@ import React, { useState, Children } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { BlueprintGrid } from './components/BlueprintGrid';
 import { WireframeIllustration } from './components/WireframeIllustration';
-import { AnimatedBrain } from './components/AnimatedBrain';
+import { PlanetarySystem } from './components/PlanetarySystem';
 import { ServiceCard } from './components/ServiceCard';
 import { ProcessDiagram } from './components/ProcessDiagram';
 import { TechnicalForm } from './components/TechnicalForm';
@@ -379,8 +379,8 @@ export function App() {
                     ease: 'easeOut'
                   }}>
 
-                    <AnimatedBrain
-                    className="w-full max-w-md h-auto"
+                    <PlanetarySystem
+                    className="w-full max-w-sm sm:max-w-md h-auto"
                     delay={0.6} />
 
 
