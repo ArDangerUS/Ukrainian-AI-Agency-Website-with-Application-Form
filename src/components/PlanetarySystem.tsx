@@ -149,121 +149,124 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
           const planetY = centerY + planet.orbitRadius * Math.sin(angleRad);
 
           return (
-            <motion.g
-              key={`planet-${i}`}
-              initial={{ opacity: 0, scale: 0 }}
-              animate={{
-                opacity: 1,
-                scale: 1,
-              }}
-              transition={{
-                delay: delay + 1 + i * 0.2,
-                duration: 0.5
-              }}
-            >
-              {/* Rotating group around center */}
+            <g key={`planet-${i}`}>
               <motion.g
+                initial={{ opacity: 0, scale: 0 }}
                 animate={{
-                  rotate: 360,
+                  opacity: 1,
+                  scale: 1,
                 }}
                 transition={{
-                  duration: planet.duration,
-                  repeat: Infinity,
-                  ease: "linear",
-                }}
-                style={{
-                  transformOrigin: `${centerX}px ${centerY}px`,
+                  delay: delay + 1 + i * 0.2,
+                  duration: 0.5
                 }}
               >
-                {/* Planet glow trail */}
-                <circle
-                  cx={planetX}
-                  cy={planetY}
-                  r={planet.size / 2 + 8}
-                  fill={planet.color}
-                  opacity="0.2"
-                  filter="url(#planetGlow)"
-                />
-
-                {/* Planet outer ring */}
-                <motion.circle
-                  cx={planetX}
-                  cy={planetY}
-                  r={planet.size / 2 + 3}
-                  fill="none"
-                  stroke={planet.color}
-                  strokeWidth="2"
-                  animate={{
-                    opacity: [0.6, 0.9, 0.6],
-                  }}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                />
-
-                {/* Planet body */}
-                <motion.circle
-                  cx={planetX}
-                  cy={planetY}
-                  r={planet.size / 2}
-                  fill={planet.color}
-                  filter="url(#planetGlow)"
-                  animate={{
-                    scale: [1, 1.08, 1],
-                  }}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                  style={{
-                    transformOrigin: `${planetX}px ${planetY}px`,
-                  }}
-                />
-
-                {/* Counter-rotating group to keep icon and text upright */}
+                {/* Rotating group around center using SVG transform */}
                 <motion.g
                   animate={{
-                    rotate: -360,
+                    rotate: [0, 360],
                   }}
                   transition={{
                     duration: planet.duration,
                     repeat: Infinity,
                     ease: "linear",
                   }}
+                  // SVG transform origin - no units!
                   style={{
-                    transformOrigin: `${planetX}px ${planetY}px`,
+                    transformOrigin: `${centerX} ${centerY}`,
+                    transformBox: 'fill-box',
                   }}
                 >
-                  {/* Icon */}
-                  <text
-                    x={planetX}
-                    y={planetY}
-                    fontSize="20"
-                    textAnchor="middle"
-                    dominantBaseline="central"
-                  >
-                    {planet.icon}
-                  </text>
-
-                  {/* Planet label */}
-                  <text
-                    x={planetX}
-                    y={planetY + planet.size / 2 + 15}
-                    fontSize="11"
-                    fontWeight="600"
+                  {/* Planet glow trail */}
+                  <circle
+                    cx={planetX}
+                    cy={planetY}
+                    r={planet.size / 2 + 8}
                     fill={planet.color}
-                    textAnchor="middle"
-                    fontFamily="monospace"
-                    opacity="0.9"
+                    opacity="0.2"
+                    filter="url(#planetGlow)"
+                  />
+
+                  {/* Planet outer ring */}
+                  <motion.circle
+                    cx={planetX}
+                    cy={planetY}
+                    r={planet.size / 2 + 3}
+                    fill="none"
+                    stroke={planet.color}
+                    strokeWidth="2"
+                    animate={{
+                      opacity: [0.6, 0.9, 0.6],
+                    }}
+                    transition={{
+                      duration: 2,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                  />
+
+                  {/* Planet body */}
+                  <motion.circle
+                    cx={planetX}
+                    cy={planetY}
+                    r={planet.size / 2}
+                    fill={planet.color}
+                    filter="url(#planetGlow)"
+                    animate={{
+                      scale: [1, 1.08, 1],
+                    }}
+                    transition={{
+                      duration: 2,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                    style={{
+                      transformOrigin: `${planetX} ${planetY}`,
+                    }}
+                  />
+
+                  {/* Counter-rotating group to keep icon and text upright */}
+                  <motion.g
+                    animate={{
+                      rotate: [0, -360],
+                    }}
+                    transition={{
+                      duration: planet.duration,
+                      repeat: Infinity,
+                      ease: "linear",
+                    }}
+                    style={{
+                      transformOrigin: `${planetX} ${planetY}`,
+                    }}
                   >
-                    {planet.name.toUpperCase()}
-                  </text>
+                    {/* Icon */}
+                    <text
+                      x={planetX}
+                      y={planetY}
+                      fontSize="20"
+                      textAnchor="middle"
+                      dominantBaseline="central"
+                    >
+                      {planet.icon}
+                    </text>
+
+                    {/* Planet label */}
+                    <text
+                      x={planetX}
+                      y={planetY + planet.size / 2 + 15}
+                      fontSize="11"
+                      fontWeight="600"
+                      fill={planet.color}
+                      textAnchor="middle"
+                      fontFamily="monospace"
+                      opacity="0.9"
+                    >
+                      {planet.name.toUpperCase()}
+                    </text>
+                  </motion.g>
                 </motion.g>
               </motion.g>
-            </motion.g>
+            </g>
           );
         })}
 
@@ -291,7 +294,7 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
                 ease: "easeOut",
               }}
               style={{
-                transformOrigin: `${centerX}px ${centerY}px`,
+                transformOrigin: `${centerX} ${centerY}`,
               }}
             />
           ))}
@@ -313,7 +316,7 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
               opacity: { duration: 0.5, delay: delay + 0.5 }
             }}
             style={{
-              transformOrigin: `${centerX}px ${centerY}px`,
+              transformOrigin: `${centerX} ${centerY}`,
             }}
           />
 
@@ -327,7 +330,7 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
             animate={{ scale: 1 }}
             transition={{ duration: 0.6, delay: delay + 0.7 }}
             style={{
-              transformOrigin: `${centerX}px ${centerY}px`,
+              transformOrigin: `${centerX} ${centerY}`,
             }}
           />
 
@@ -350,7 +353,7 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
               rotate: { duration: 20, repeat: Infinity, ease: "linear" }
             }}
             style={{
-              transformOrigin: `${centerX}px ${centerY}px`,
+              transformOrigin: `${centerX} ${centerY}`,
             }}
           />
 
