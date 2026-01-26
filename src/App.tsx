@@ -2,10 +2,12 @@ import React, { useState, Children } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { BlueprintGrid } from './components/BlueprintGrid';
 import { WireframeIllustration } from './components/WireframeIllustration';
+import { AnimatedBrain } from './components/AnimatedBrain';
 import { ServiceCard } from './components/ServiceCard';
 import { ProcessDiagram } from './components/ProcessDiagram';
 import { TechnicalForm } from './components/TechnicalForm';
 import { ProjectCard } from './components/ProjectCard';
+import { ProjectCarousel } from './components/ProjectCarousel';
 import { LoadingSequence } from './components/LoadingSequence';
 import { BrainIcon, CpuIcon, SettingsIcon, UsersIcon } from 'lucide-react';
 const services = [
@@ -64,9 +66,12 @@ const projects = [
 {
   title: 'Система Прогнозування Продажів',
   category: 'ML',
+  description: 'Інтелектуальна система машинного навчання для аналізу та прогнозування продажів на основі історичних даних, сезонності та ринкових трендів. Модель використовує ансамблеві методи та глибоке навчання для досягнення високої точності прогнозів.',
+  impact: 'Підвищення точності прогнозів на 47% та оптимізація складських запасів, що зменшило витрати на 23%',
+  technologies: ['TensorFlow', 'Python', 'PostgreSQL'],
   metrics: [
   {
-    label: 'Точність',
+    label: 'Точність моделі',
     value: '94.7%'
   },
   {
@@ -74,49 +79,94 @@ const projects = [
     value: '0.3s'
   },
   {
-    label: 'Датасет',
+    label: 'Обсяг датасету',
     value: '2.4M'
   }],
-
   code: 'PRJ.001'
 },
 {
   title: 'Чат-бот Підтримки Клієнтів',
   category: 'NLP',
+  description: 'Багатомовний віртуальний асистент на базі великих мовних моделей для автоматизації клієнтської підтримки. Система розуміє контекст діалогу, обробляє складні запити та забезпечує персоналізовані відповіді в реальному часі.',
+  impact: 'Зменшення часу відповіді на 78% та обробка 50К+ запитів щодня без залучення операторів',
+  technologies: ['GPT-4', 'FastAPI', 'Redis'],
   metrics: [
   {
-    label: 'Розпізнавання',
+    label: 'Розпізнавання інтентів',
     value: '98.2%'
   },
   {
-    label: 'Мови',
+    label: 'Підтримуваних мов',
     value: '3'
   },
   {
-    label: 'Запити/день',
+    label: 'Запитів на день',
     value: '50K'
   }],
-
   code: 'PRJ.002'
 },
 {
-  title: 'Аналіз Документів',
+  title: 'Система Аналізу Документів',
   category: 'CV',
+  description: 'Автоматизована система розпізнавання та класифікації документів з використанням комп\'ютерного зору та OCR технологій. Підтримує множину форматів, здійснює інтелектуальну екстракцію даних та валідацію інформації.',
+  impact: 'Автоматизація обробки документів скоротила ручну працю на 85% та усунула людські помилки',
+  technologies: ['OpenCV', 'Tesseract', 'PyTorch'],
   metrics: [
   {
-    label: 'Швидкість',
+    label: 'Швидкість обробки',
     value: '200/хв'
   },
   {
-    label: 'Формати',
+    label: 'Типів документів',
     value: '12'
   },
   {
-    label: 'Точність',
+    label: 'Точність OCR',
     value: '99.1%'
   }],
-
   code: 'PRJ.003'
+},
+{
+  title: 'Рекомендаційна Система E-Commerce',
+  category: 'ML',
+  description: 'Персоналізована рекомендаційна система на основі колаборативної та контент-базованої фільтрації. Аналізує поведінку користувачів, історію покупок та преференції для надання релевантних рекомендацій товарів.',
+  impact: 'Збільшення конверсії на 34% та середнього чека на 28% завдяки персоналізованим рекомендаціям',
+  technologies: ['Spark', 'Kafka', 'MongoDB'],
+  metrics: [
+  {
+    label: 'CTR рекомендацій',
+    value: '12.3%'
+  },
+  {
+    label: 'Активних користувачів',
+    value: '1.2M'
+  },
+  {
+    label: 'Латентність',
+    value: '<50ms'
+  }],
+  code: 'PRJ.004'
+},
+{
+  title: 'Система Виявлення Аномалій',
+  category: 'ML',
+  description: 'Рішення в реальному часі для моніторингу та виявлення аномалій у промислових процесах. Використовує алгоритми машинного навчання для передбачення збоїв обладнання та попередження аварійних ситуацій.',
+  impact: 'Раннє виявлення 96% потенційних збоїв, що зменшило простої виробництва на 62%',
+  technologies: ['Scikit-learn', 'InfluxDB', 'Grafana'],
+  metrics: [
+  {
+    label: 'Точність детекції',
+    value: '96.8%'
+  },
+  {
+    label: 'Сенсорів',
+    value: '500+'
+  },
+  {
+    label: 'Частота аналізу',
+    value: '1s'
+  }],
+  code: 'PRJ.005'
 }];
 
 // Stagger animation variants for content reveal
@@ -312,7 +362,7 @@ export function App() {
                     </motion.div>
                   </motion.div>
 
-                  {/* Wireframe illustration */}
+                  {/* Animated Brain */}
                   <motion.div
                   className="relative flex items-center justify-center"
                   initial={{
@@ -329,8 +379,7 @@ export function App() {
                     ease: 'easeOut'
                   }}>
 
-                    <WireframeIllustration
-                    type="brain"
+                    <AnimatedBrain
                     className="w-full max-w-md h-auto"
                     delay={0.6} />
 
@@ -509,7 +558,7 @@ export function App() {
             <section className="relative py-24 px-4">
               <div className="max-w-6xl mx-auto">
                 <motion.div
-                className="mb-16"
+                className="mb-16 text-center"
                 initial={{
                   opacity: 0,
                   y: 20
@@ -525,32 +574,22 @@ export function App() {
                   duration: 0.6
                 }}>
 
-                  <div className="flex items-center gap-4 mb-4">
+                  <div className="inline-flex items-center gap-4 mb-4">
+                    <div className="w-12 h-px bg-blue-500/40" />
                     <div className="font-mono text-xs text-blue-400/60 tracking-widest">
                       SEC.004
                     </div>
-                    <div className="flex-1 h-px bg-blue-500/20" />
+                    <div className="w-12 h-px bg-blue-500/40" />
                   </div>
                   <h2 className="text-3xl md:text-4xl font-bold text-white">
-                    Проекти
+                    Наші Проекти
                   </h2>
-                  <p className="mt-4 text-gray-400 max-w-2xl">
-                    Технічні специфікації реалізованих AI рішень
+                  <p className="mt-4 text-gray-400 max-w-2xl mx-auto">
+                    Детальний огляд реалізованих AI рішень з технічними показниками та результатами впровадження
                   </p>
                 </motion.div>
 
-                <div className="grid md:grid-cols-3 gap-6">
-                  {projects.map((project, i) =>
-                <ProjectCard
-                  key={i}
-                  title={project.title}
-                  category={project.category}
-                  metrics={project.metrics}
-                  code={project.code}
-                  index={i} />
-
-                )}
-                </div>
+                <ProjectCarousel projects={projects} />
 
                 <div className="mt-16 grid grid-cols-3 gap-8 opacity-30">
                   <WireframeIllustration
