@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
 
 type Project = {
   title: string;
@@ -20,6 +21,7 @@ type ProjectCarouselProps = {
 };
 
 export function ProjectCarousel({ projects }: ProjectCarouselProps) {
+  const { t } = useLanguage();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState(0);
 
@@ -167,7 +169,7 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
                         transition={{ delay: 0.5 }}
                       >
                         <div className="font-mono text-[9px] sm:text-xs text-blue-400/60 mb-1 sm:mb-2">
-                          ВПЛИВ
+                          {t.projects.impactLabel}
                         </div>
                         <p className="text-xs sm:text-base text-blue-400 font-medium leading-snug sm:leading-normal line-clamp-2 sm:line-clamp-none">
                           {currentProject.impact}
@@ -178,7 +180,7 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
                     {/* Right side - Metrics */}
                     <div>
                       <div className="font-mono text-[9px] sm:text-xs text-blue-400/60 mb-2 sm:mb-4 tracking-widest">
-                        ТЕХНІЧНІ ПОКАЗНИКИ
+                        {t.projects.metricsLabel}
                       </div>
                       <div className="space-y-2 sm:space-y-4">
                         {currentProject.metrics.map((metric, i) => (

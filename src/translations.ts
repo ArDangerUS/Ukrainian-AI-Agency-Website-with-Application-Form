@@ -35,6 +35,8 @@ export interface Translations {
   projects: {
     title: string;
     subtitle: string;
+    impactLabel: string;
+    metricsLabel: string;
     items: Array<{
       title: string;
       category: string;
@@ -150,6 +152,8 @@ export const translations: Record<Language, Translations> = {
       title: 'Naše Projekty',
       subtitle:
         'Detailní přehled realizovaných AI řešení s technickými ukazateli a výsledky implementace',
+      impactLabel: 'DOPAD',
+      metricsLabel: 'TECHNICKÉ UKAZATELE',
       items: [
         {
           title: 'Systém Predikce Prodeje',
@@ -370,6 +374,8 @@ export const translations: Record<Language, Translations> = {
       title: 'Наші Проекти',
       subtitle:
         'Детальний огляд реалізованих AI рішень з технічними показниками та результатами впровадження',
+      impactLabel: 'ВПЛИВ',
+      metricsLabel: 'ТЕХНІЧНІ ПОКАЗНИКИ',
       items: [
         {
           title: 'Система Прогнозування Продажів',
@@ -590,6 +596,8 @@ export const translations: Record<Language, Translations> = {
       title: 'Our Projects',
       subtitle:
         'Detailed overview of implemented AI solutions with technical metrics and implementation results',
+      impactLabel: 'IMPACT',
+      metricsLabel: 'TECHNICAL METRICS',
       items: [
         {
           title: 'Sales Forecasting System',

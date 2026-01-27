@@ -11,6 +11,7 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
   const centerY = 250;
 
   // Planets orbiting around AI center (always in English)
+  // All planets have same duration (30s) to maintain equal spacing and prevent overlapping
   const planets = [
     {
       name: 'Money',
@@ -18,7 +19,7 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
       orbitRadius: 140,
       size: 45,
       color: '#60a5fa',
-      duration: 12,
+      duration: 30,
       startAngle: 0
     },
     {
@@ -27,7 +28,7 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
       orbitRadius: 150,
       size: 40,
       color: '#3b82f6',
-      duration: 16,
+      duration: 30,
       startAngle: 72
     },
     {
@@ -36,7 +37,7 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
       orbitRadius: 185,
       size: 42,
       color: '#2563eb',
-      duration: 20,
+      duration: 30,
       startAngle: 144
     },
     {
@@ -45,7 +46,7 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
       orbitRadius: 135,
       size: 38,
       color: '#1d4ed8',
-      duration: 14,
+      duration: 30,
       startAngle: 216
     },
     {
@@ -54,7 +55,7 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
       orbitRadius: 165,
       size: 41,
       color: '#06b6d4',
-      duration: 18,
+      duration: 30,
       startAngle: 288
     },
   ];
