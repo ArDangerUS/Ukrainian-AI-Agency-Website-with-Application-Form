@@ -1,44 +1,39 @@
 import React, { useState, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
+import { useLanguage } from '../contexts/LanguageContext';
+
 type FormField = {
   name: string;
-  label: string;
   type: 'text' | 'email' | 'textarea';
-  placeholder: string;
   code: string;
 };
-const fields: FormField[] = [
-{
-  name: 'name',
-  label: "Ім'я",
-  type: 'text',
-  placeholder: 'Введіть ваше імʼя',
-  code: 'FLD.001'
-},
-{
-  name: 'email',
-  label: 'Email',
-  type: 'email',
-  placeholder: 'email@example.com',
-  code: 'FLD.002'
-},
-{
-  name: 'company',
-  label: 'Компанія',
-  type: 'text',
-  placeholder: 'Назва компанії',
-  code: 'FLD.003'
-},
-{
-  name: 'message',
-  label: 'Повідомлення',
-  type: 'textarea',
-  placeholder: 'Опишіть ваш проект...',
-  code: 'FLD.004'
-}];
+
+const fieldConfigs: FormField[] = [
+  {
+    name: 'name',
+    type: 'text',
+    code: 'FLD.001'
+  },
+  {
+    name: 'email',
+    type: 'email',
+    code: 'FLD.002'
+  },
+  {
+    name: 'company',
+    type: 'text',
+    code: 'FLD.003'
+  },
+  {
+    name: 'message',
+    type: 'textarea',
+    code: 'FLD.004'
+  }
+];
 
 export function TechnicalForm() {
   const ref = useRef(null);
+  const { t } = useLanguage();
   const isInView = useInView(ref, {
     once: true,
     margin: '-50px'
@@ -52,6 +47,7 @@ export function TechnicalForm() {
   const [focusedField, setFocusedField] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+
   const fieldVariants = {
     hidden: {
       opacity: 0,
@@ -67,6 +63,7 @@ export function TechnicalForm() {
       }
     })
   };
+
   const borderVariants = {
     hidden: {
       pathLength: 0,
@@ -88,6 +85,7 @@ export function TechnicalForm() {
       }
     })
   };
+
   const buttonVariants = {
     hidden: {
       opacity: 0,
@@ -98,13 +96,14 @@ export function TechnicalForm() {
       scale: 1,
       transition: {
         duration: 0.5,
-        delay: fields.length * 0.15 + 0.3
+        delay: fieldConfigs.length * 0.15 + 0.3
       }
     }
   };
+
   const handleChange = (
-  e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-  {
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     setFormData((prev) => ({
       ...prev,
       [e.target.name]: e.target.value
@@ -114,7 +113,7 @@ export function TechnicalForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Валідація
+    // Validation
     if (!formData.name || !formData.email) {
       setSubmitStatus('error');
       setTimeout(() => setSubmitStatus('idle'), 3000);
@@ -172,6 +171,38 @@ export function TechnicalForm() {
       setIsSubmitting(false);
     }
   };
+
+  // Map field names to translation keys
+  const getFieldLabel = (fieldName: string) => {
+    switch (fieldName) {
+      case 'name':
+        return t.contact.form.name;
+      case 'email':
+        return t.contact.form.email;
+      case 'company':
+        return t.contact.form.company;
+      case 'message':
+        return t.contact.form.message;
+      default:
+        return '';
+    }
+  };
+
+  const getFieldPlaceholder = (fieldName: string) => {
+    switch (fieldName) {
+      case 'name':
+        return t.contact.form.namePlaceholder;
+      case 'email':
+        return t.contact.form.emailPlaceholder;
+      case 'company':
+        return t.contact.form.companyPlaceholder;
+      case 'message':
+        return t.contact.form.messagePlaceholder;
+      default:
+        return '';
+    }
+  };
+
   return (
     <div ref={ref} className="max-w-2xl mx-auto">
       {/* Form header */}
@@ -200,12 +231,12 @@ export function TechnicalForm() {
           <div className="font-mono text-xs text-blue-400/60">REV.2024</div>
         </div>
         <div className="mt-2 font-mono text-sm text-gray-400">
-          ТЕХНІЧНА СПЕЦИФІКАЦІЯ ЗАПИТУ
+          TECHNICAL SPECIFICATION REQUEST
         </div>
       </motion.div>
 
       <form className="space-y-6" onSubmit={handleSubmit}>
-        {fields.map((field, i) =>
+        {fieldConfigs.map((field, i) =>
         <motion.div
           key={field.name}
           className="relative"
@@ -247,7 +278,7 @@ export function TechnicalForm() {
                   htmlFor={field.name}
                   className="font-mono text-xs text-blue-400 tracking-wider uppercase">
 
-                    {field.label}
+                    {getFieldLabel(field.name)}
                   </label>
                   <span className="font-mono text-[10px] text-blue-400/50">
                     {field.code}
@@ -263,7 +294,7 @@ export function TechnicalForm() {
                 onChange={handleChange}
                 onFocus={() => setFocusedField(field.name)}
                 onBlur={() => setFocusedField(null)}
-                placeholder={field.placeholder}
+                placeholder={getFieldPlaceholder(field.name)}
                 rows={4}
                 className="w-full bg-transparent text-white placeholder-gray-500 focus:outline-none resize-none font-light" /> :
 
@@ -276,7 +307,7 @@ export function TechnicalForm() {
                 onChange={handleChange}
                 onFocus={() => setFocusedField(field.name)}
                 onBlur={() => setFocusedField(null)}
-                placeholder={field.placeholder}
+                placeholder={getFieldPlaceholder(field.name)}
                 className="w-full bg-transparent text-white placeholder-gray-500 focus:outline-none font-light" />
 
               }
@@ -355,10 +386,10 @@ export function TechnicalForm() {
                    'CMD.SUBMIT'}
                 </span>
                 <span className="text-white font-medium tracking-wide">
-                  {isSubmitting ? 'Відправка...' :
-                   submitStatus === 'success' ? 'Успішно надіслано!' :
-                   submitStatus === 'error' ? 'Помилка. Спробуйте ще' :
-                   'Надіслати Запит'}
+                  {isSubmitting ? t.contact.form.sending :
+                   submitStatus === 'success' ? t.contact.form.success :
+                   submitStatus === 'error' ? t.contact.form.error :
+                   t.contact.form.submit}
                 </span>
                 {!isSubmitting && submitStatus === 'idle' && (
                   <motion.div
@@ -396,7 +427,7 @@ export function TechnicalForm() {
           {}
           }
           transition={{
-            delay: fields.length * 0.15 + 0.5
+            delay: fieldConfigs.length * 0.15 + 0.5
           }}>
 
           <div className="font-mono text-[10px] text-blue-400/40">

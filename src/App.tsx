@@ -1,4 +1,4 @@
-import React, { useState, Children } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { BlueprintGrid } from './components/BlueprintGrid';
 import { WireframeIllustration } from './components/WireframeIllustration';
@@ -6,168 +6,11 @@ import { PlanetarySystem } from './components/PlanetarySystem';
 import { ServiceCard } from './components/ServiceCard';
 import { ProcessDiagram } from './components/ProcessDiagram';
 import { TechnicalForm } from './components/TechnicalForm';
-import { ProjectCard } from './components/ProjectCard';
 import { ProjectCarousel } from './components/ProjectCarousel';
 import { LoadingSequence } from './components/LoadingSequence';
+import { LanguageSwitcher } from './components/LanguageSwitcher';
+import { useLanguage } from './contexts/LanguageContext';
 import { BrainIcon, CpuIcon, SettingsIcon, UsersIcon } from 'lucide-react';
-const services = [
-{
-  title: 'Розробка AI Рішень',
-  description:
-  'Створюємо індивідуальні рішення штучного інтелекту для автоматизації бізнес-процесів та підвищення ефективності.',
-  icon: <BrainIcon className="w-full h-full" strokeWidth={1.5} />,
-  code: 'SRV.001'
-},
-{
-  title: 'Машинне Навчання',
-  description:
-  'Розробка та впровадження моделей машинного навчання для аналізу даних та прогнозування.',
-  icon: <CpuIcon className="w-full h-full" strokeWidth={1.5} />,
-  code: 'SRV.002'
-},
-{
-  title: 'Автоматизація Процесів',
-  description:
-  'Інтелектуальна автоматизація робочих процесів з використанням передових AI технологій.',
-  icon: <SettingsIcon className="w-full h-full" strokeWidth={1.5} />,
-  code: 'SRV.003'
-},
-{
-  title: 'AI Консалтинг',
-  description:
-  'Стратегічне консультування щодо впровадження AI рішень у вашому бізнесі.',
-  icon: <UsersIcon className="w-full h-full" strokeWidth={1.5} />,
-  code: 'SRV.004'
-}];
-
-const processSteps = [
-{
-  title: 'Аналіз',
-  description: 'Глибокий аналіз потреб та можливостей',
-  code: 'PRC.001'
-},
-{
-  title: 'Розробка',
-  description: 'Створення індивідуального рішення',
-  code: 'PRC.002'
-},
-{
-  title: 'Тестування',
-  description: 'Ретельне тестування та оптимізація',
-  code: 'PRC.003'
-},
-{
-  title: 'Впровадження',
-  description: 'Інтеграція та підтримка системи',
-  code: 'PRC.004'
-}];
-
-const projects = [
-{
-  title: 'Система Прогнозування Продажів',
-  category: 'ML',
-  description: 'Інтелектуальна система машинного навчання для аналізу та прогнозування продажів на основі історичних даних, сезонності та ринкових трендів. Модель використовує ансамблеві методи та глибоке навчання для досягнення високої точності прогнозів.',
-  impact: 'Підвищення точності прогнозів на 47% та оптимізація складських запасів, що зменшило витрати на 23%',
-  technologies: ['TensorFlow', 'Python', 'PostgreSQL'],
-  metrics: [
-  {
-    label: 'Точність моделі',
-    value: '94.7%'
-  },
-  {
-    label: 'Час обробки',
-    value: '0.3s'
-  },
-  {
-    label: 'Обсяг датасету',
-    value: '2.4M'
-  }],
-  code: 'PRJ.001'
-},
-{
-  title: 'Чат-бот Підтримки Клієнтів',
-  category: 'NLP',
-  description: 'Багатомовний віртуальний асистент на базі великих мовних моделей для автоматизації клієнтської підтримки. Система розуміє контекст діалогу, обробляє складні запити та забезпечує персоналізовані відповіді в реальному часі.',
-  impact: 'Зменшення часу відповіді на 78% та обробка 50К+ запитів щодня без залучення операторів',
-  technologies: ['GPT-4', 'FastAPI', 'Redis'],
-  metrics: [
-  {
-    label: 'Розпізнавання інтентів',
-    value: '98.2%'
-  },
-  {
-    label: 'Підтримуваних мов',
-    value: '3'
-  },
-  {
-    label: 'Запитів на день',
-    value: '50K'
-  }],
-  code: 'PRJ.002'
-},
-{
-  title: 'Система Аналізу Документів',
-  category: 'CV',
-  description: 'Автоматизована система розпізнавання та класифікації документів з використанням комп\'ютерного зору та OCR технологій. Підтримує множину форматів, здійснює інтелектуальну екстракцію даних та валідацію інформації.',
-  impact: 'Автоматизація обробки документів скоротила ручну працю на 85% та усунула людські помилки',
-  technologies: ['OpenCV', 'Tesseract', 'PyTorch'],
-  metrics: [
-  {
-    label: 'Швидкість обробки',
-    value: '200/хв'
-  },
-  {
-    label: 'Типів документів',
-    value: '12'
-  },
-  {
-    label: 'Точність OCR',
-    value: '99.1%'
-  }],
-  code: 'PRJ.003'
-},
-{
-  title: 'Рекомендаційна Система E-Commerce',
-  category: 'ML',
-  description: 'Персоналізована рекомендаційна система на основі колаборативної та контент-базованої фільтрації. Аналізує поведінку користувачів, історію покупок та преференції для надання релевантних рекомендацій товарів.',
-  impact: 'Збільшення конверсії на 34% та середнього чека на 28% завдяки персоналізованим рекомендаціям',
-  technologies: ['Spark', 'Kafka', 'MongoDB'],
-  metrics: [
-  {
-    label: 'CTR рекомендацій',
-    value: '12.3%'
-  },
-  {
-    label: 'Активних користувачів',
-    value: '1.2M'
-  },
-  {
-    label: 'Латентність',
-    value: '<50ms'
-  }],
-  code: 'PRJ.004'
-},
-{
-  title: 'Система Виявлення Аномалій',
-  category: 'ML',
-  description: 'Рішення в реальному часі для моніторингу та виявлення аномалій у промислових процесах. Використовує алгоритми машинного навчання для передбачення збоїв обладнання та попередження аварійних ситуацій.',
-  impact: 'Раннє виявлення 96% потенційних збоїв, що зменшило простої виробництва на 62%',
-  technologies: ['Scikit-learn', 'InfluxDB', 'Grafana'],
-  metrics: [
-  {
-    label: 'Точність детекції',
-    value: '96.8%'
-  },
-  {
-    label: 'Сенсорів',
-    value: '500+'
-  },
-  {
-    label: 'Частота аналізу',
-    value: '1s'
-  }],
-  code: 'PRJ.005'
-}];
 
 // Stagger animation variants for content reveal
 const containerVariants = {
@@ -199,10 +42,20 @@ const itemVariants = {
 export function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [showContent, setShowContent] = useState(false);
+  const { t } = useLanguage();
+
   const handleLoadingComplete = () => {
     setIsLoading(false);
     setTimeout(() => setShowContent(true), 100);
   };
+
+  const serviceIcons = [
+    <BrainIcon className="w-full h-full" strokeWidth={1.5} />,
+    <CpuIcon className="w-full h-full" strokeWidth={1.5} />,
+    <SettingsIcon className="w-full h-full" strokeWidth={1.5} />,
+    <UsersIcon className="w-full h-full" strokeWidth={1.5} />
+  ];
+
   return (
     <div className="min-h-screen bg-[#0A1628] text-white overflow-x-hidden">
       {/* Loading Sequence */}
@@ -225,6 +78,9 @@ export function App() {
           transition={{
             duration: 0.6
           }}>
+
+            {/* Language Switcher */}
+            <LanguageSwitcher />
 
             {/* Blueprint Grid Background */}
             <BlueprintGrid />
@@ -259,7 +115,7 @@ export function App() {
                       }} />
 
                       <span className="font-mono text-xs text-blue-400 tracking-widest">
-                        AI.AGENCY.001
+                        {t.hero.label}
                       </span>
                     </motion.div>
 
@@ -267,18 +123,16 @@ export function App() {
                     className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight"
                     variants={itemVariants}>
 
-                      <span className="text-white">Штучний Інтелект</span>
+                      <span className="text-white">{t.hero.title1}</span>
                       <br />
-                      <span className="text-blue-400">для Вашого Бізнесу</span>
+                      <span className="text-blue-400">{t.hero.title2}</span>
                     </motion.h1>
 
                     <motion.p
                     className="text-lg text-gray-400 mb-8 max-w-lg leading-relaxed"
                     variants={itemVariants}>
 
-                      Ми створюємо інноваційні AI рішення, що трансформують
-                      бізнес-процеси та відкривають нові можливості для
-                      зростання.
+                      {t.hero.description}
                     </motion.p>
 
                     {/* CTA Button */}
@@ -290,12 +144,15 @@ export function App() {
                     }}
                     whileTap={{
                       scale: 0.98
+                    }}
+                    onClick={() => {
+                      document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth' });
                     }}>
 
                       <div className="relative border-2 border-blue-500 bg-blue-500/10 hover:bg-blue-500/20 transition-colors px-8 py-4 rounded">
                         <div className="flex items-center gap-4">
                           <span className="text-white font-medium">
-                            Розпочати Проект
+                            {t.hero.cta}
                           </span>
                           <motion.div
                           className="w-6 h-px bg-white"
@@ -324,15 +181,15 @@ export function App() {
                       {[
                     {
                       value: '150+',
-                      label: 'Проектів'
+                      label: t.hero.stats.projects
                     },
                     {
                       value: '98%',
-                      label: 'Задоволених'
+                      label: t.hero.stats.satisfied
                     },
                     {
                       value: '5+',
-                      label: 'Років досвіду'
+                      label: t.hero.stats.experience
                     }].
                     map((stat, i) =>
                     <motion.div
@@ -491,22 +348,21 @@ export function App() {
                     <div className="flex-1 h-px bg-blue-500/20" />
                   </div>
                   <h2 className="text-3xl md:text-4xl font-bold text-white">
-                    Наші Послуги
+                    {t.services.title}
                   </h2>
                   <p className="mt-4 text-gray-400 max-w-2xl">
-                    Комплексні рішення штучного інтелекту для трансформації
-                    вашого бізнесу
+                    {t.services.subtitle}
                   </p>
                 </motion.div>
 
                 <div className="grid md:grid-cols-2 gap-6">
-                  {services.map((service, i) =>
+                  {t.services.items.map((service, i) =>
                 <ServiceCard
                   key={i}
                   title={service.title}
                   description={service.description}
-                  icon={service.icon}
-                  code={service.code}
+                  icon={serviceIcons[i]}
+                  code={`SRV.00${i + 1}`}
                   index={i} />
 
                 )}
@@ -542,15 +398,18 @@ export function App() {
                     <div className="w-12 h-px bg-blue-500/40" />
                   </div>
                   <h2 className="text-3xl md:text-4xl font-bold text-white">
-                    Наш Процес
+                    {t.process.title}
                   </h2>
                   <p className="mt-4 text-gray-400 max-w-2xl mx-auto">
-                    Структурований підхід до розробки AI рішень від концепції до
-                    впровадження
+                    {t.process.subtitle}
                   </p>
                 </motion.div>
 
-                <ProcessDiagram steps={processSteps} />
+                <ProcessDiagram steps={t.process.steps.map((step, i) => ({
+                  title: step.title,
+                  description: step.description,
+                  code: `PRC.00${i + 1}`
+                }))} />
               </div>
             </section>
 
@@ -582,14 +441,22 @@ export function App() {
                     <div className="w-12 h-px bg-blue-500/40" />
                   </div>
                   <h2 className="text-3xl md:text-4xl font-bold text-white">
-                    Наші Проекти
+                    {t.projects.title}
                   </h2>
                   <p className="mt-4 text-gray-400 max-w-2xl mx-auto">
-                    Детальний огляд реалізованих AI рішень з технічними показниками та результатами впровадження
+                    {t.projects.subtitle}
                   </p>
                 </motion.div>
 
-                <ProjectCarousel projects={projects} />
+                <ProjectCarousel projects={t.projects.items.map((project, i) => ({
+                  title: project.title,
+                  category: project.category,
+                  description: project.description,
+                  impact: project.impact,
+                  technologies: project.technologies,
+                  metrics: project.metrics,
+                  code: `PRJ.00${i + 1}`
+                }))} />
 
                 <div className="mt-16 grid grid-cols-3 gap-8 opacity-30">
                   <WireframeIllustration
@@ -612,7 +479,7 @@ export function App() {
             </section>
 
             {/* Contact Section */}
-            <section className="relative py-24 px-4 bg-[#0d1f35]/50">
+            <section id="contact-form" className="relative py-24 px-4 bg-[#0d1f35]/50">
               <div className="max-w-6xl mx-auto">
                 <motion.div
                 className="mb-16 text-center"
@@ -639,11 +506,10 @@ export function App() {
                     <div className="w-12 h-px bg-blue-500/40" />
                   </div>
                   <h2 className="text-3xl md:text-4xl font-bold text-white">
-                    Зв'язатися з Нами
+                    {t.contact.title}
                   </h2>
                   <p className="mt-4 text-gray-400 max-w-2xl mx-auto">
-                    Готові обговорити ваш проект? Заповніть технічну
-                    специфікацію запиту
+                    {t.contact.subtitle}
                   </p>
                 </motion.div>
 
@@ -667,10 +533,10 @@ export function App() {
 
                   <div className="flex items-center gap-6">
                     <span className="font-mono text-xs text-gray-500 hover:text-blue-400 transition-colors cursor-pointer">
-                      PRIVACY.POLICY
+                      {t.footer.privacy}
                     </span>
                     <span className="font-mono text-xs text-gray-500 hover:text-blue-400 transition-colors cursor-pointer">
-                      TERMS.OF.SERVICE
+                      {t.footer.terms}
                     </span>
                   </div>
 
