@@ -1,6 +1,9 @@
 export type Language = 'cs' | 'uk' | 'en';
 
 export interface Translations {
+  loading: {
+    messages: string[];
+  };
   hero: {
     label: string;
     title1: string;
@@ -70,6 +73,16 @@ export interface Translations {
 
 export const translations: Record<Language, Translations> = {
   cs: {
+    loading: {
+      messages: [
+        'INICIALIZACE SYSTÉMU...',
+        'NAČÍTÁNÍ NEURONOVÉ SÍTĚ...',
+        'KALIBRACE AI MODULŮ...',
+        'PŘIPOJENÍ K DATABÁZI...',
+        'AKTIVACE ROZHRANÍ...',
+        'SYSTÉM PŘIPRAVEN'
+      ]
+    },
     hero: {
       label: 'AI.AGENTURA.001',
       title1: 'Umělá Inteligence',
@@ -280,6 +293,16 @@ export const translations: Record<Language, Translations> = {
     },
   },
   uk: {
+    loading: {
+      messages: [
+        'ІНІЦІАЛІЗАЦІЯ СИСТЕМИ...',
+        'ЗАВАНТАЖЕННЯ НЕЙРОННОЇ МЕРЕЖІ...',
+        'КАЛІБРУВАННЯ AI МОДУЛІВ...',
+        'ПІДКЛЮЧЕННЯ ДО БАЗИ ДАНИХ...',
+        'АКТИВАЦІЯ ІНТЕРФЕЙСУ...',
+        'СИСТЕМА ГОТОВА'
+      ]
+    },
     hero: {
       label: 'AI.АГЕНЦІЯ.001',
       title1: 'Штучний Інтелект',
@@ -490,6 +513,16 @@ export const translations: Record<Language, Translations> = {
     },
   },
   en: {
+    loading: {
+      messages: [
+        'SYSTEM INITIALIZATION...',
+        'LOADING NEURAL NETWORK...',
+        'CALIBRATING AI MODULES...',
+        'CONNECTING TO DATABASE...',
+        'ACTIVATING INTERFACE...',
+        'SYSTEM READY'
+      ]
+    },
     hero: {
       label: 'AI.AGENCY.001',
       title1: 'Artificial Intelligence',

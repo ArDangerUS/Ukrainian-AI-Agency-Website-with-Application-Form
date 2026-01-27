@@ -1,39 +1,24 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useLanguage } from '../contexts/LanguageContext';
+
 type LoadingSequenceProps = {
   onComplete: () => void;
   duration?: number;
 };
-const systemMessages = [
-{
-  text: 'ІНІЦІАЛІЗАЦІЯ СИСТЕМИ...',
-  delay: 0
-},
-{
-  text: 'ЗАВАНТАЖЕННЯ НЕЙРОННОЇ МЕРЕЖІ...',
-  delay: 400
-},
-{
-  text: 'КАЛІБРУВАННЯ AI МОДУЛІВ...',
-  delay: 800
-},
-{
-  text: 'ПІДКЛЮЧЕННЯ ДО БАЗИ ДАНИХ...',
-  delay: 1200
-},
-{
-  text: 'АКТИВАЦІЯ ІНТЕРФЕЙСУ...',
-  delay: 1600
-},
-{
-  text: 'СИСТЕМА ГОТОВА',
-  delay: 2000
-}];
+
+const messageDelays = [0, 400, 800, 1200, 1600, 2000];
 
 export function LoadingSequence({
   onComplete,
   duration = 2800
 }: LoadingSequenceProps) {
+  const { t } = useLanguage();
+
+  const systemMessages = t.loading.messages.map((text, index) => ({
+    text,
+    delay: messageDelays[index]
+  }));
   const [progress, setProgress] = useState(0);
   const [visibleMessages, setVisibleMessages] = useState<number[]>([]);
   const [isExiting, setIsExiting] = useState(false);
