@@ -10,10 +10,10 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
   const centerX = 250;
   const centerY = 250;
 
-  // Planets orbiting around AI center
+  // Planets orbiting around AI center (always in English)
   const planets = [
     {
-      name: 'Гроші',
+      name: 'Money',
       icon: '💰',
       orbitRadius: 140,
       size: 45,
@@ -22,7 +22,7 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
       startAngle: 0
     },
     {
-      name: 'Час',
+      name: 'Time',
       icon: '⚡',
       orbitRadius: 150,
       size: 40,
@@ -31,7 +31,7 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
       startAngle: 72
     },
     {
-      name: 'Дані',
+      name: 'Data',
       icon: '📊',
       orbitRadius: 185,
       size: 42,
@@ -40,7 +40,7 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
       startAngle: 144
     },
     {
-      name: 'Якість',
+      name: 'Quality',
       icon: '⭐',
       orbitRadius: 135,
       size: 38,
@@ -49,7 +49,7 @@ export function PlanetarySystem({ className = '', delay = 0 }: PlanetarySystemPr
       startAngle: 216
     },
     {
-      name: 'Ріст',
+      name: 'Growth',
       icon: '📈',
       orbitRadius: 165,
       size: 41,
