@@ -57,8 +57,8 @@ export interface Translations {
       namePlaceholder: string;
       email: string;
       emailPlaceholder: string;
-      company: string;
-      companyPlaceholder: string;
+      phone: string;
+      phonePlaceholder: string;
       message: string;
       messagePlaceholder: string;
       submit: string;
@@ -270,6 +270,29 @@ export const translations: Record<Language, Translations> = {
             },
           ],
         },
+        {
+          title: 'Generování Video a Foto Obsahu',
+          category: 'CV',
+          description:
+            'Inovativní platforma pro automatické generování vysoce kvalitního vizuálního obsahu pomocí umělé inteligence. Systém vytváří unikátní obrázky, videa a animace na základě textových popisů a referenčních materiálů.',
+          impact:
+            'Snížení nákladů na produkci obsahu o 70% a zkrácení doby vytváření marketingových materiálů z týdnů na hodiny',
+          technologies: ['Stable Diffusion', 'RunwayML', 'DALL-E 3'],
+          metrics: [
+            {
+              label: 'Rozlišení výstupu',
+              value: '4K',
+            },
+            {
+              label: 'Doba generování',
+              value: '<30s',
+            },
+            {
+              label: 'Spokojenost klientů',
+              value: '97%',
+            },
+          ],
+        },
       ],
     },
     contact: {
@@ -281,8 +304,8 @@ export const translations: Record<Language, Translations> = {
         namePlaceholder: 'Jan Novák',
         email: 'Email',
         emailPlaceholder: 'jan.novak@firma.cz',
-        company: 'Společnost',
-        companyPlaceholder: 'Název vaší společnosti',
+        phone: 'Telefon',
+        phonePlaceholder: '+420 XXX XXX XXX',
         message: 'Zpráva',
         messagePlaceholder: 'Popište váš projekt nebo požadavek...',
         submit: 'Odeslat Požadavek',
@@ -492,6 +515,29 @@ export const translations: Record<Language, Translations> = {
             },
           ],
         },
+        {
+          title: 'Генерація Відео та Фото Контенту',
+          category: 'CV',
+          description:
+            'Інноваційна платформа для автоматичного генерування високоякісного візуального контенту за допомогою штучного інтелекту. Система створює унікальні зображення, відео та анімації на основі текстових описів та референсних матеріалів.',
+          impact:
+            'Зменшення витрат на виробництво контенту на 70% та скорочення часу створення маркетингових матеріалів з тижнів до годин',
+          technologies: ['Stable Diffusion', 'RunwayML', 'DALL-E 3'],
+          metrics: [
+            {
+              label: 'Роздільна здатність',
+              value: '4K',
+            },
+            {
+              label: 'Час генерації',
+              value: '<30с',
+            },
+            {
+              label: 'Задоволеність клієнтів',
+              value: '97%',
+            },
+          ],
+        },
       ],
     },
     contact: {
@@ -503,8 +549,8 @@ export const translations: Record<Language, Translations> = {
         namePlaceholder: 'Іван Петренко',
         email: 'Email',
         emailPlaceholder: 'ivan.petrenko@kompania.ua',
-        company: 'Компанія',
-        companyPlaceholder: 'Назва вашої компанії',
+        phone: 'Телефон',
+        phonePlaceholder: '+380 XX XXX XX XX',
         message: 'Повідомлення',
         messagePlaceholder: 'Опишіть ваш проект або запит...',
         submit: 'Надіслати Запит',
@@ -714,6 +760,29 @@ export const translations: Record<Language, Translations> = {
             },
           ],
         },
+        {
+          title: 'AI Video & Photo Content Generation',
+          category: 'CV',
+          description:
+            'Innovative platform for automatic generation of high-quality visual content using artificial intelligence. The system creates unique images, videos, and animations based on text descriptions and reference materials.',
+          impact:
+            'Reduced content production costs by 70% and shortened marketing material creation time from weeks to hours',
+          technologies: ['Stable Diffusion', 'RunwayML', 'DALL-E 3'],
+          metrics: [
+            {
+              label: 'Output Resolution',
+              value: '4K',
+            },
+            {
+              label: 'Generation Time',
+              value: '<30s',
+            },
+            {
+              label: 'Client Satisfaction',
+              value: '97%',
+            },
+          ],
+        },
       ],
     },
     contact: {
@@ -725,8 +794,8 @@ export const translations: Record<Language, Translations> = {
         namePlaceholder: 'John Doe',
         email: 'Email',
         emailPlaceholder: 'john.doe@company.com',
-        company: 'Company',
-        companyPlaceholder: 'Your company name',
+        phone: 'Phone',
+        phonePlaceholder: '+1 XXX XXX XXXX',
         message: 'Message',
         messagePlaceholder: 'Describe your project or request...',
         submit: 'Submit Request',

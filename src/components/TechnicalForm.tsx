@@ -20,7 +20,7 @@ const fieldConfigs: FormField[] = [
     code: 'FLD.002'
   },
   {
-    name: 'company',
+    name: 'phone',
     type: 'text',
     code: 'FLD.003'
   },
@@ -41,7 +41,7 @@ export function TechnicalForm() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    company: '',
+    phone: '',
     message: ''
   });
   const [focusedField, setFocusedField] = useState<string | null>(null);
@@ -132,7 +132,7 @@ export function TechnicalForm() {
 
 👤 Ім'я: ${formData.name}
 📧 Email: ${formData.email}
-🏢 Компанія: ${formData.company}
+📱 Телефон: ${formData.phone}
 💬 Повідомлення: ${formData.message}
       `.trim();
 
@@ -156,7 +156,7 @@ export function TechnicalForm() {
         setFormData({
           name: '',
           email: '',
-          company: '',
+          phone: '',
           message: ''
         });
         setTimeout(() => setSubmitStatus('idle'), 5000);
@@ -179,8 +179,8 @@ export function TechnicalForm() {
         return t.contact.form.name;
       case 'email':
         return t.contact.form.email;
-      case 'company':
-        return t.contact.form.company;
+      case 'phone':
+        return t.contact.form.phone;
       case 'message':
         return t.contact.form.message;
       default:
@@ -194,8 +194,8 @@ export function TechnicalForm() {
         return t.contact.form.namePlaceholder;
       case 'email':
         return t.contact.form.emailPlaceholder;
-      case 'company':
-        return t.contact.form.companyPlaceholder;
+      case 'phone':
+        return t.contact.form.phonePlaceholder;
       case 'message':
         return t.contact.form.messagePlaceholder;
       default:
