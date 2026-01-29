@@ -5,10 +5,10 @@ import { Language } from '../translations';
 export function LanguageSwitcher() {
   const { language, setLanguage } = useLanguage();
 
-  const languages: { code: Language; label: string }[] = [
-    { code: 'cs', label: 'ČE' },
-    { code: 'uk', label: 'УК' },
-    { code: 'en', label: 'EN' },
+  const languages: { code: Language; label: string; flag: string }[] = [
+    { code: 'cs', label: 'Čeština', flag: '🇨🇿' },
+    { code: 'uk', label: 'Українська', flag: '🇺🇦' },
+    { code: 'en', label: 'English', flag: '🇬🇧' },
   ];
 
   return (
@@ -22,15 +22,16 @@ export function LanguageSwitcher() {
         <motion.button
           key={lang.code}
           onClick={() => setLanguage(lang.code)}
-          className={`relative px-3 py-1.5 font-mono text-xs tracking-wider transition-colors ${
+          className={`relative px-2 py-1.5 text-xl transition-all ${
             language === lang.code
-              ? 'text-blue-400'
-              : 'text-gray-500 hover:text-gray-300'
+              ? 'opacity-100 scale-110'
+              : 'opacity-50 hover:opacity-80'
           }`}
-          whileHover={{ scale: 1.05 }}
+          whileHover={{ scale: 1.15 }}
           whileTap={{ scale: 0.95 }}
+          title={lang.label}
         >
-          {lang.label}
+          {lang.flag}
           {language === lang.code && (
             <motion.div
               className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-400"
