@@ -7,7 +7,6 @@ export function LanguageSwitcher() {
 
   const languages: { code: Language; label: string; flag: string }[] = [
     { code: 'cs', label: 'Čeština', flag: '🇨🇿' },
-    { code: 'uk', label: 'Українська', flag: '🇺🇦' },
     { code: 'en', label: 'English', flag: '🇬🇧' },
   ];
 
